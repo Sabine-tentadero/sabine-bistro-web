@@ -106,8 +106,28 @@ export function captureAttribution(): void {
 }
 
 /**
+ * Valor de `source` para Precompro según el clic guardado (2026-10-25).
+ *
+ * Precompro clasifica el origen de la reserva (su campo `referrer`, el ícono de su
+ * panel de métricas) con el parámetro `source` del enlace. Sin él, todo lo que entra
+ * desde la web queda como "Web", aunque venga de un anuncio de Google o de la bio de
+ * Instagram. No cambia nuestra medición (que usa el clic), solo lo que muestra su panel.
+ * Misma regla que sabine-reservas/src/lib/channel.ts (isMetaPaidAttribution).
+ */
+function precomproSource(params: Partial<Record<AttributionParam, string>>): string | null {
+  if (params.gclid || params.gbraid || params.wbraid) return 'googleads';
+  if (!params.fbclid) return null;
+  const medium = (params.utm_medium ?? '').toLowerCase();
+  const metaPaid = ['paid', 'paid_social', 'cpc', 'ppc'].includes(medium) || /^\d{10,}$/.test(params.utm_campaign ?? '');
+  if (metaPaid) return 'metaads';
+  if (params.utm_content === 'link_in_bio' || params.utm_source === 'ig') return 'instagram';
+  return 'metaads';
+}
+
+/**
  * Construye URL del widget Precompro concatenando los params de atribución
- * guardados. Si no hay nada guardado, devuelve la base tal cual.
+ * guardados y el `source` que entiende Precompro. Si no hay nada guardado,
+ * devuelve la base tal cual.
  */
 export function buildPrecomproUrl(base: string = 'https://sabine.precompro.com/'): string {
   const stored = readStored();
@@ -116,6 +136,8 @@ export function buildPrecomproUrl(base: string = 'https://sabine.precompro.com/'
   for (const [key, value] of Object.entries(stored.params)) {
     if (value) url.searchParams.set(key, value);
   }
+  const source = precomproSource(stored.params);
+  if (source) url.searchParams.set('source', source);
   return url.toString();
 }
 
