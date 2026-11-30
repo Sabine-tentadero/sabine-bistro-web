@@ -26,6 +26,7 @@ export type ReserveLocation =
   | "section_cta"
   | "floating_cta"
   | "occasions_cta"
+  | "recommended_cta"
   | "menu_cta";
 
 export type WhatsAppLocation = string;

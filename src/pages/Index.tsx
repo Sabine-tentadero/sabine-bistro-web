@@ -8,6 +8,7 @@ import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import OccasionsSection from "@/components/OccasionsSection";
 import ReviewsSection from "@/components/ReviewsSection";
+import RecommendedSection from "@/components/RecommendedSection";
 import FaqSection, { FAQ_KEYS } from "@/components/FaqSection";
 import LocationSection from "@/components/LocationSection";
 import ReservationSection from "@/components/ReservationSection";
@@ -123,6 +124,7 @@ const Index = () => {
         <ExperienceSection />
         <OccasionsSection />
         <ReviewsSection />
+        <RecommendedSection />
         <LocationSection />
         <FaqSection />
         <ReservationSection />

@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-export const FAQ_KEYS = ["1", "2", "3", "4", "5", "6"];
+export const FAQ_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
 const FaqSection = () => {
   const ref = useRef(null);
