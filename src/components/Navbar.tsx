@@ -37,7 +37,7 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
   }`;
 
   const navLinks = [
-    { label: t("nav.home"), href: "/" },
+    { label: t("nav.home"), href: lang === "en" ? "/en/" : "/" },
     { label: t("nav.menu"), href: lang === "en" ? "/en/menu" : "/menu" },
     { label: t("nav.brunch"), href: "/brunch" },
     { label: t("nav.contact"), href: "/contacto" },
@@ -87,7 +87,7 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20">
-        <Link to="/" aria-label="Sabine Bistro & Lounge">
+        <Link to={lang === "en" ? "/en/" : "/"} aria-label="Sabine Bistro & Lounge">
           <img src={logoGold} alt="Sabine" className="h-10 md:h-14 w-auto" />
         </Link>
 

@@ -17,6 +17,8 @@ const LanguageSwitcher = ({ className = "" }: Props) => {
   const toggle = () => {
     const nuevo = isEn ? "es" : "en";
     setLang(nuevo);
+    // El inicio tiene una URL por idioma (/ · /en/).
+    if (pathname === "/" || pathname === "/en" || pathname === "/en/") navigate(nuevo === "en" ? "/en/" : "/");
     // El menú tiene una URL por idioma (/menu · /en/menu): el selector lleva a la otra.
     if (pathname === RUTA_MENU.es || pathname === RUTA_MENU.en) navigate(RUTA_MENU[nuevo]);
     // Igual con la página de NEW LIGHT (/new-light · /en/new-light).

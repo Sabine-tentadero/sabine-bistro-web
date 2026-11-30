@@ -1,4 +1,6 @@
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useLanguage, type Lang } from "@/contexts/LanguageContext";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -14,8 +16,18 @@ import Footer from "@/components/Footer";
 const OG_IMAGE =
   "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c7a8b0dc-d2fc-4680-bba4-0c3973a81f9a/id-preview-4ba92d38--a49d1195-b401-4c4d-92d9-615a3fde61f8.lovable.app-1771813080601.png";
 
+const SITE = "https://sabinebistro.com";
+const RUTA_INICIO = { es: "/", en: "/en/" } as const;
+
 const Index = () => {
-  const { lang, t } = useLanguage();
+  const { lang: langContexto, setLang, t } = useLanguage();
+  // El inicio tiene una URL por idioma (/ y /en/), igual que el menú: manda la URL, no la preferencia guardada.
+  const { pathname } = useLocation();
+  const lang: Lang = pathname.startsWith("/en") ? "en" : "es";
+  useEffect(() => {
+    if (langContexto !== lang) setLang(lang);
+  }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const canonical = SITE + RUTA_INICIO[lang];
 
   const seo = {
     es: {
@@ -38,7 +50,7 @@ const Index = () => {
     image: OG_IMAGE,
     description: seo.description,
     servesCuisine: ["American", "French", "Bistro", "Steakhouse"],
-    hasMenu: "https://sabinebistro.com/menu",
+    hasMenu: lang === "en" ? "https://sabinebistro.com/en/menu" : "https://sabinebistro.com/menu",
     containedInPlace: {
       "@type": "Place",
       name: "Centro Comercial La Serrezuela",
@@ -98,10 +110,11 @@ const Index = () => {
         lang={lang}
         title={seo.title}
         description={seo.description}
-        canonical="https://sabinebistro.com/"
+        canonical={canonical}
         ogImage={OG_IMAGE}
         ogType="restaurant"
         jsonLd={jsonLd}
+        alternates={{ es: SITE + RUTA_INICIO.es, en: SITE + RUTA_INICIO.en }}
       />
       <main>
         <Navbar ctaVariant="precompro" />

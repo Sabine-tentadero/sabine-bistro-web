@@ -54,6 +54,7 @@ export const AppRoutes = () => (
     <ScrollToTop />
     <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/en" element={<Index />} />
             <Route path="/menu" element={<Menu />} />
             <Route path="/en/menu" element={<Menu />} />
             <Route path="/brunch" element={<Brunch />} />
