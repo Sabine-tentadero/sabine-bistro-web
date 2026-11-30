@@ -1,4 +1,6 @@
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useLanguage, type Lang } from "@/contexts/LanguageContext";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
@@ -16,8 +18,18 @@ const WHATSAPP_BRUNCH =
 const OG_IMAGE =
   "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c7a8b0dc-d2fc-4680-bba4-0c3973a81f9a/id-preview-4ba92d38--a49d1195-b401-4c4d-92d9-615a3fde61f8.lovable.app-1771813080601.png";
 
+const SITE = "https://sabinebistro.com";
+const RUTA_BRUNCH = { es: "/brunch", en: "/en/brunch" } as const;
+
 const Brunch = () => {
-  const { lang, t } = useLanguage();
+  const { lang: langContexto, setLang, t } = useLanguage();
+  // Una URL por idioma (/brunch y /en/brunch): manda la URL, como en el inicio y el menú.
+  const { pathname } = useLocation();
+  const lang: Lang = pathname.startsWith("/en") ? "en" : "es";
+  useEffect(() => {
+    if (langContexto !== lang) setLang(lang);
+  }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const url = SITE + RUTA_BRUNCH[lang];
 
   const seo = {
     es: {
@@ -36,7 +48,7 @@ const Brunch = () => {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     name: "Sabine Bistro & Lounge",
-    url: "https://sabinebistro.com/brunch",
+    url,
     image: OG_IMAGE,
     description: seo.description,
     servesCuisine: ["Brunch", "American Bistro", "Contemporary"],
@@ -46,7 +58,7 @@ const Brunch = () => {
     hasMenu: {
       "@type": "Menu",
       name: "Late Morning · All you can eat",
-      url: "https://sabinebistro.com/brunch#menu-brunch",
+      url: `${url}#menu-brunch`,
       hasMenuSection: {
         "@type": "MenuSection",
         name: "Brunch",
@@ -94,10 +106,11 @@ const Brunch = () => {
         lang={lang}
         title={seo.title}
         description={seo.description}
-        canonical="https://sabinebistro.com/brunch"
+        canonical={url}
         ogImage={OG_IMAGE}
         ogType="restaurant"
         jsonLd={jsonLd}
+        alternates={{ es: SITE + RUTA_BRUNCH.es, en: SITE + RUTA_BRUNCH.en }}
       />
       <main>
         <Navbar ctaVariant="brunch" />

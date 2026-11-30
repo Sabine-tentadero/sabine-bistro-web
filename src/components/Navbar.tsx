@@ -39,7 +39,7 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
   const navLinks = [
     { label: t("nav.home"), href: lang === "en" ? "/en/" : "/" },
     { label: t("nav.menu"), href: lang === "en" ? "/en/menu" : "/menu" },
-    { label: t("nav.brunch"), href: "/brunch" },
+    { label: t("nav.brunch"), href: lang === "en" ? "/en/brunch" : "/brunch" },
     { label: t("nav.contact"), href: "/contacto" },
   ];
 

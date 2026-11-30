@@ -97,7 +97,7 @@ const OccasionsSection = () => {
                     {t(`occ.${o.key}.cta`)}
                   </a>
                 ) : (
-                  <Link to={o.key === "meat" && lang === "en" ? "/en/menu" : o.to!} className={ctaClass}>
+                  <Link to={lang === "en" && (o.key === "meat" || o.key === "brunch") ? `/en${o.to}` : o.to!} className={ctaClass}>
                     {t(`occ.${o.key}.cta`)}
                   </Link>
                 )}

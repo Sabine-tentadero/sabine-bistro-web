@@ -19,6 +19,8 @@ const LanguageSwitcher = ({ className = "" }: Props) => {
     setLang(nuevo);
     // El inicio tiene una URL por idioma (/ · /en/).
     if (pathname === "/" || pathname === "/en" || pathname === "/en/") navigate(nuevo === "en" ? "/en/" : "/");
+    // Igual el brunch (/brunch · /en/brunch).
+    if (pathname === "/brunch" || pathname === "/en/brunch") navigate(nuevo === "en" ? "/en/brunch" : "/brunch");
     // El menú tiene una URL por idioma (/menu · /en/menu): el selector lleva a la otra.
     if (pathname === RUTA_MENU.es || pathname === RUTA_MENU.en) navigate(RUTA_MENU[nuevo]);
     // Igual con la página de NEW LIGHT (/new-light · /en/new-light).

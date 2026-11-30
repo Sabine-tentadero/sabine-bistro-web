@@ -58,6 +58,7 @@ export const AppRoutes = () => (
             <Route path="/menu" element={<Menu />} />
             <Route path="/en/menu" element={<Menu />} />
             <Route path="/brunch" element={<Brunch />} />
+            <Route path="/en/brunch" element={<Brunch />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/politica-de-datos" element={<PoliticaDatos />} />
             <Route path="/new-light" element={<NewLight />} />
