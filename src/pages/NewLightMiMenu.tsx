@@ -4,6 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { AMENIDAD, MENU_NL, TIEMPOS, type Tiempo } from "@/data/newLightMenu";
 import { NEW_LIGHT } from "@/data/newLight";
+import logoGold from "@/assets/logo-gold-transparent.png";
 
 type Comensal = { nombre: string; alergias: string } & Record<Tiempo, string>;
 
@@ -178,7 +179,7 @@ const NewLightMiMenu = () => {
       </Helmet>
       <main className="min-h-screen bg-background text-foreground pb-32">
         <header className="flex items-center justify-between px-5 sm:px-8 py-5 border-b border-foreground/10">
-          <span className="font-display text-lg tracking-[0.3em] text-foreground">SABINE</span>
+          <img src={logoGold} alt="Sabine Bistro & Lounge" className="h-10 md:h-14 w-auto" />
           <LanguageSwitcher />
         </header>
 
