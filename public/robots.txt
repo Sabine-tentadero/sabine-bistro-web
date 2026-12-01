@@ -1,16 +1,26 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /new-light/mi-menu
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /new-light/mi-menu
+Disallow: /api/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /new-light/mi-menu
+Disallow: /api/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /new-light/mi-menu
+Disallow: /api/
 
 User-agent: *
 Allow: /
+Disallow: /new-light/mi-menu
+Disallow: /api/
 
 Sitemap: https://sabinebistro.com/sitemap.xml

@@ -11,6 +11,8 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    // En local, /api va a un servidor aparte (Vercel lo sirve en producción).
+    proxy: process.env.API_LOCAL ? { "/api": process.env.API_LOCAL } : undefined,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
