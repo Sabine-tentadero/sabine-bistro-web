@@ -1,15 +1,50 @@
 {
+  "redirects": [
+    {
+      "source": "/new-light",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/new-light/",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/en/new-light",
+      "destination": "/en/",
+      "statusCode": 302
+    },
+    {
+      "source": "/en/new-light/",
+      "destination": "/en/",
+      "statusCode": 302
+    }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/spa.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/spa.html"
+    }
   ],
   "headers": [
     {
       "source": "/new-light/mi-menu",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     },
     {
       "source": "/api/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

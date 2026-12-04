@@ -7,6 +7,9 @@ export const NEW_LIGHT = {
   launchEndsAt: Date.parse("2026-11-20T05:00:00Z"),
   // El bloque deja de mostrarse: 31-dic 23:59 Bogotá
   showUntil: Date.parse("2027-01-01T05:00:00Z"),
+  // 4-dic-2026 (Andrés): evento retirado de la web. Oculta el bloque del inicio y el botón del menú.
+  // /new-light y /en/new-light redirigen con 302 en vercel.json. /new-light/mi-menu sigue activo.
+  retiradoDeLaWeb: true,
   // Cambiar a true si se agota: el botón pasa a "lista de espera"
   soldOut: false,
   whatsappNumber: "573183534907",
@@ -105,7 +108,7 @@ export function newLightNow(): number {
 }
 
 export function newLightPhase(now: number): "launch" | "regular" | "over" {
-  if (now >= NEW_LIGHT.showUntil) return "over";
+  if (NEW_LIGHT.retiradoDeLaWeb || now >= NEW_LIGHT.showUntil) return "over";
   return now < NEW_LIGHT.launchEndsAt ? "launch" : "regular";
 }
 
