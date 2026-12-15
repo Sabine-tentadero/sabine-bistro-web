@@ -74,6 +74,14 @@ const Footer = ({ hideFloatingButtons = false }: FooterProps) => {
           >
             Desarrollado por RankNRoll marketing para restaurantes
           </a>
+          <a
+            href="https://sabine-attribution.ranknroll.co/informes/xRtqX2M262B0"
+            target="_blank"
+            rel="noopener nofollow noreferrer"
+            className="font-body text-[9px] tracking-[0.2em] uppercase text-foreground/15 hover:text-foreground/40 transition-colors duration-500 mt-3"
+          >
+            Informes
+          </a>
         </div>
       </div>
 
