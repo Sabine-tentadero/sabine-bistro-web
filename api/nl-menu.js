@@ -1,6 +1,6 @@
 // Elección de platos de NEW LIGHT: lee y escribe la hoja "NEW LIGHT 2026 · Elección de platos".
 // GET  /api/nl-menu?r=CODIGO  → reserva, comensales y lo ya elegido.
-// POST /api/nl-menu {r, lang, comentarios, comensales:[{nombre, canape, entrada, fuerte, postre, alergias}]}
+// POST /api/nl-menu {r, lang, comentarios, comensales:[{nombre, infantil?, canape, entrada, fuerte, postre, alergias}]}
 // Cada reserva tiene filas fijas en "Elecciones" (columna "Primera fila" de "Reservas"): un envío solo toca las suyas.
 import { createSign } from "node:crypto";
 
@@ -28,6 +28,8 @@ export const MENU_ES = {
   },
 };
 const TIEMPOS = ["canape", "entrada", "fuerte", "postre"];
+// Niños: la cocina prepara un menú aparte; en la hoja va este texto en los 4 tiempos.
+export const INFANTIL = "Menú infantil";
 
 // 27-dic-2026 23:59 hora de Bogotá.
 const CIERRE = Date.parse(process.env.NL_MENU_CIERRE || "2026-12-28T04:59:00Z");
@@ -112,6 +114,8 @@ export default async function handler(req, res) {
       const { values = [] } = await sheets(`/values/${rango(filaElecciones(reserva))}`);
       const comensales = Array.from({ length: reserva.personas }, (_, i) => {
         const f = values[i] || [];
+        if (f[4] === INFANTIL)
+          return { nombre: f[3] || "", infantil: true, canape: "", entrada: "", fuerte: "", postre: "", alergias: f[8] || "" };
         return {
           nombre: f[3] || "",
           canape: idDe("canape", f[4]),
@@ -139,7 +143,7 @@ export default async function handler(req, res) {
     const lista = Array.isArray(req.body?.comensales) ? req.body.comensales : [];
     if (lista.length !== reserva.personas) return res.status(400).json({ error: "comensales" });
     for (const c of lista) {
-      for (const t of TIEMPOS) if (!MENU_ES[t][c?.[t]]) return res.status(400).json({ error: "plato", tiempo: t });
+      if (!c?.infantil) for (const t of TIEMPOS) if (!MENU_ES[t][c?.[t]]) return res.status(400).json({ error: "plato", tiempo: t });
       if (!limpiar(c.nombre, 80)) return res.status(400).json({ error: "nombre" });
     }
 
@@ -149,7 +153,7 @@ export default async function handler(req, res) {
       reserva.nombre,
       i + 1,
       limpiar(c.nombre, 80),
-      ...TIEMPOS.map((t) => MENU_ES[t][c[t]]),
+      ...TIEMPOS.map((t) => (c.infantil ? INFANTIL : MENU_ES[t][c[t]])),
       limpiar(c.alergias, 200),
       cuando,
     ]);

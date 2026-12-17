@@ -6,7 +6,7 @@ import { AMENIDAD, MENU_NL, TIEMPOS, type Tiempo } from "@/data/newLightMenu";
 import { NEW_LIGHT } from "@/data/newLight";
 import logoGold from "@/assets/logo-gold-transparent.png";
 
-type Comensal = { nombre: string; alergias: string } & Record<Tiempo, string>;
+type Comensal = { nombre: string; alergias: string; infantil?: boolean } & Record<Tiempo, string>;
 
 type Datos = {
   reserva: string;
@@ -34,6 +34,8 @@ const TXT = {
     guest: "Persona",
     name: "Nombre",
     namePh: "Nombre de quien come este menú",
+    kids: "Menú infantil (niños)",
+    kidsNote: "La cocina prepara un menú especial para niños. Si tiene alguna alergia o algo que no coma, escríbelo abajo.",
     allergies: "Alergias o restricciones",
     allergiesPh: "Opcional. Ej.: alergia a los frutos secos",
     comments: "Comentarios para la cocina",
@@ -68,6 +70,8 @@ const TXT = {
     guest: "Guest",
     name: "Name",
     namePh: "Name of the guest",
+    kids: "Kids' menu",
+    kidsNote: "The kitchen prepares a special menu for children. If they have any allergy or something they don't eat, write it below.",
     allergies: "Allergies or dietary restrictions",
     allergiesPh: "Optional. E.g.: nut allergy",
     comments: "Notes for the kitchen",
@@ -89,7 +93,7 @@ const TXT = {
   },
 };
 
-const completo = (c: Comensal) => !!c.nombre.trim() && TIEMPOS.every((t) => c[t]);
+const completo = (c: Comensal) => !!c.nombre.trim() && (!!c.infantil || TIEMPOS.every((t) => c[t]));
 
 const NewLightMiMenu = () => {
   const { lang, setLang } = useLanguage();
@@ -133,7 +137,7 @@ const NewLightMiMenu = () => {
     });
   }, [datos, lang]);
 
-  const cambiar = (i: number, campo: keyof Comensal, valor: string) => {
+  const cambiar = (i: number, campo: keyof Comensal, valor: string | boolean) => {
     setComensales((cs) => cs.map((c, j) => (j === i ? { ...c, [campo]: valor } : c)));
     if (envio === "ok" || envio === "error") setEnvio("");
   };
@@ -244,7 +248,19 @@ const NewLightMiMenu = () => {
                     />
                   </label>
 
-                  {TIEMPOS.map((tiempo) => {
+                  <label className="flex gap-3 items-center mb-6 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={!!c.infantil}
+                      onChange={(e) => cambiar(i, "infantil", e.target.checked)}
+                      className="accent-[hsl(var(--primary))] w-4 h-4"
+                    />
+                    <span className="font-body text-[11px] tracking-[0.15em] uppercase text-foreground/80">{t.kids}</span>
+                  </label>
+
+                  {c.infantil && <p className="font-elegant text-base text-foreground/80 mb-6 border-l-2 border-primary pl-4">{t.kidsNote}</p>}
+
+                  {!c.infantil && TIEMPOS.map((tiempo) => {
                     const falta = intento && !c[tiempo];
                     return (
                       <div key={tiempo} role="radiogroup" aria-label={t.tiempos[tiempo]} className="mb-6">
