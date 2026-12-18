@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { RUTA_MENU } from "@/lib/carta";
+import { RUTA_CARNES } from "@/data/carnes";
 import { NEW_LIGHT } from "@/data/newLight";
 
 interface Props {
@@ -23,6 +24,8 @@ const LanguageSwitcher = ({ className = "" }: Props) => {
     if (pathname === "/brunch" || pathname === "/en/brunch") navigate(nuevo === "en" ? "/en/brunch" : "/brunch");
     // El menú tiene una URL por idioma (/menu · /en/menu): el selector lleva a la otra.
     if (pathname === RUTA_MENU.es || pathname === RUTA_MENU.en) navigate(RUTA_MENU[nuevo]);
+    // Igual las carnes (/carnes · /en/steakhouse).
+    if (pathname === RUTA_CARNES.es || pathname === RUTA_CARNES.en) navigate(RUTA_CARNES[nuevo]);
     // Igual con la página de NEW LIGHT (/new-light · /en/new-light).
     if (pathname === NEW_LIGHT.rutas.es || pathname === NEW_LIGHT.rutas.en) navigate(NEW_LIGHT.rutas[nuevo]);
   };
