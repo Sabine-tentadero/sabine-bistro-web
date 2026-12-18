@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackReservationClick } from "@/lib/gtm";
 import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
+import { RUTA_CARNES } from "@/data/carnes";
 import terraceImg from "@/assets/ocasion-cena-romantica.jpg";
 import eventsImg from "@/assets/ocasion-celebraciones.jpg";
 import steakImg from "@/assets/ocasion-carnes.jpg";
@@ -19,7 +20,7 @@ type Occasion = {
 const occasions: Occasion[] = [
   { key: "romantic", img: terraceImg, external: true },
   { key: "events", img: eventsImg, to: "/contacto" },
-  { key: "meat", img: steakImg, to: "/menu" },
+  { key: "meat", img: steakImg, to: RUTA_CARNES.es },
   { key: "brunch", img: brunchImg, to: "/brunch" },
 ];
 
@@ -97,7 +98,7 @@ const OccasionsSection = () => {
                     {t(`occ.${o.key}.cta`)}
                   </a>
                 ) : (
-                  <Link to={lang === "en" && (o.key === "meat" || o.key === "brunch") ? `/en${o.to}` : o.to!} className={ctaClass}>
+                  <Link to={lang === "en" && o.key === "meat" ? RUTA_CARNES.en : lang === "en" && o.key === "brunch" ? `/en${o.to}` : o.to!} className={ctaClass}>
                     {t(`occ.${o.key}.cta`)}
                   </Link>
                 )}

@@ -56,7 +56,7 @@ const translations: Record<Lang, Dict> = {
     "occ.events.cta": "Cotizar evento",
     "occ.meat.title": "Carnes y ahumados",
     "occ.meat.desc": "Cortes importados y cocciones lentas en ahumador.",
-    "occ.meat.cta": "Ver el menú",
+    "occ.meat.cta": "Ver cortes y precios",
     "occ.brunch.title": "Brunch de los sábados",
     "occ.brunch.desc": "De 10:30 a. m. a 1:30 p. m., dulce y salado, con coctelería.",
     "occ.brunch.cta": "Ver el brunch",
@@ -181,7 +181,7 @@ const translations: Record<Lang, Dict> = {
     "occ.events.cta": "Plan an event",
     "occ.meat.title": "Steaks and smoked dishes",
     "occ.meat.desc": "Imported cuts and slow smoker cooking.",
-    "occ.meat.cta": "See the menu",
+    "occ.meat.cta": "See steaks and prices",
     "occ.brunch.title": "Saturday brunch",
     "occ.brunch.desc": "10:30 a.m. to 1:30 p.m., sweet and savory, with cocktails.",
     "occ.brunch.cta": "See the brunch",
@@ -267,7 +267,7 @@ const LanguageContext = createContext<Ctx | undefined>(undefined);
 
 /** Idioma fijado por la URL (/en/… = inglés, /menu = español) o null si la página sigue la preferencia guardada. */
 export const idiomaDeRuta = (path: string): Lang | null =>
-  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/brunch" || path === "/new-light" ? "es" : null;
+  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/brunch" || path === "/carnes" || path === "/new-light" ? "es" : null;
 
 export const LanguageProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
   // La primera pintura usa el idioma de la URL (español por defecto), igual que el HTML prerenderizado,

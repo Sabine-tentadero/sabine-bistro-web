@@ -13,7 +13,7 @@ const Sparkle = () => (
 const LocationSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="location" className="section-padding bg-background" ref={ref}>
@@ -55,7 +55,7 @@ const LocationSection = () => {
             className="aspect-[4/3] w-full overflow-hidden"
           >
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3924.017!2d-75.551!3d10.423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef625e7e7c8c8c7%3A0x0!2sC.C.+La+Serrezuela%2C+Cartagena!5e0!3m2!1ses!2sco!4v1"
+              src={`https://www.google.com/maps?cid=5405843371027118887&z=16&hl=${lang}&output=embed`}
               width="100%"
               height="100%"
               style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) brightness(0.7) contrast(1.3) grayscale(100%)" }}
