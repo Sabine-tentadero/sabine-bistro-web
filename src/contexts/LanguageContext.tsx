@@ -128,7 +128,7 @@ const translations: Record<Lang, Dict> = {
     "contact.reservations.button": "Reservar por WhatsApp",
     "contact.events.label": "Para eventos privados y corporativos",
     "contact.events.button": "Consultar por evento",
-    "contact.phone1": "+57 313 878 0227",
+    "contact.phone1": "+57 318 353 4907",
   },
   en: {
     // Navbar
@@ -253,7 +253,7 @@ const translations: Record<Lang, Dict> = {
     "contact.reservations.button": "Book via WhatsApp",
     "contact.events.label": "For private and corporate events",
     "contact.events.button": "Inquire about an event",
-    "contact.phone1": "+57 313 878 0227",
+    "contact.phone1": "+57 318 353 4907",
   },
 };
 

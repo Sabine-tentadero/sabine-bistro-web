@@ -90,7 +90,7 @@ const ContactCTA = () => {
               </h4>
               <div className="flex flex-col sm:flex-row items-center gap-4 mb-4">
                 <a
-                  href="tel:+573138780227"
+                  href="tel:+573183534907"
                   onClick={() => trackPhoneClick("contact_events")}
                   className="font-elegant text-[15px] md:text-base text-foreground/55 md:text-foreground/40 hover:text-primary transition-colors duration-500"
                 >

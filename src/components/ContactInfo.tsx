@@ -21,7 +21,7 @@ const ContactInfo = () => {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { t, lang } = useLanguage();
 
-  // Reservas: solo el 318. El 313 es la persona de eventos corporativos y va en la tarjeta de eventos.
+  // Reservas y eventos privados o corporativos: todo va al 318 (desde 2026-12-19).
   const phones = [{ number: "+57 318 353 4907", href: "tel:+573183534907" }];
 
   return (
@@ -130,11 +130,11 @@ const ContactInfo = () => {
                   : "Private events, corporate events and special celebrations"}
               </p>
               <a
-                href="tel:+573138780227"
+                href="tel:+573183534907"
                 onClick={() => trackPhoneClick("contact_info_events")}
                 className="block font-elegant text-sm md:text-base text-foreground/55 hover:text-primary transition-colors duration-500 mb-5"
               >
-                +57 313 878 0227
+                +57 318 353 4907
               </a>
               <a
                 href={WHATSAPP_EVENTS}

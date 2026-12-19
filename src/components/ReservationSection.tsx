@@ -81,7 +81,7 @@ const ReservationSection = () => {
               {t("contact.events.label")}
             </p>
             <p className="font-elegant text-xs sm:text-sm text-foreground/55 md:text-foreground/35">
-              <a href="tel:+573138780227" className="hover:text-primary transition-colors duration-500">+57 313 878 0227</a>
+              <a href="tel:+573183534907" className="hover:text-primary transition-colors duration-500">+57 318 353 4907</a>
             </p>
           </motion.div>
         </div>
