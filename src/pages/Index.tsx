@@ -4,6 +4,7 @@ import { useLanguage, type Lang } from "@/contexts/LanguageContext";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import PlatosSection from "@/components/PlatosSection";
 import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import OccasionsSection from "@/components/OccasionsSection";
@@ -120,6 +121,7 @@ const Index = () => {
       <main>
         <Navbar ctaVariant="precompro" />
         <HeroSection />
+        <PlatosSection />
         <AboutSection />
         <ExperienceSection />
         <OccasionsSection />
