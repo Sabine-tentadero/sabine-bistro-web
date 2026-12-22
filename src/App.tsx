@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 import Brunch from "./pages/Brunch";
 import Menu from "./pages/Menu";
+import MenuHub from "./pages/MenuHub";
 import Carnes from "./pages/Carnes";
 import Contacto from "./pages/Contacto";
 import PoliticaDatos from "./pages/PoliticaDatos";
@@ -57,8 +58,10 @@ export const AppRoutes = () => (
     <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/en" element={<Index />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/en/menu" element={<Menu />} />
+            <Route path="/menu" element={<MenuHub />} />
+            <Route path="/en/menu" element={<MenuHub />} />
+            <Route path="/menu/carta" element={<Menu />} />
+            <Route path="/en/menu/full-menu" element={<Menu />} />
             <Route path="/brunch" element={<Brunch />} />
             <Route path="/en/brunch" element={<Brunch />} />
             <Route path="/carnes" element={<Carnes />} />

@@ -4,6 +4,7 @@ import { useLanguage, type Lang } from "@/contexts/LanguageContext";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MenuNav from "@/components/MenuNav";
 import { trackReservationClick } from "@/lib/gtm";
 import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
 import { cartaPara, formatoPrecio, idSeccion, ofertas, RUTA_MENU, type ItemCarta } from "@/lib/carta";
@@ -14,12 +15,12 @@ const OG_IMAGE = `${SITE}/hero-pagina-menu-sabine.jpg`;
 
 const TEXTOS = {
   es: {
-    title: "Menú de Sabine Bistro & Lounge con precios | Restaurante en Cartagena",
+    title: "Carta completa de Sabine Bistro & Lounge con precios | Restaurante en Cartagena",
     description:
       "Carta de Sabine Bistro & Lounge con precios: entradas, cortes importados, ahumados, pizzas al horno de leña, postres y coctelería de autor. La Serrezuela, Centro Histórico de Cartagena.",
-    kicker: "Nuestra carta",
-    h1: "Menú",
-    h1em: "Sabine",
+    kicker: "Menú Sabine",
+    h1: "Carta",
+    h1em: "completa",
     lead: "La carta completa con precios vigentes. Pisos 2 y 3 de La Serrezuela, Centro Histórico de Cartagena.",
     fotoAlt: "Mesa de Sabine vista desde arriba con carpaccio, cortes, costillas ahumadas, pasta y burrata",
     secciones: "Secciones del menú",
@@ -27,12 +28,12 @@ const TEXTOS = {
     reservar: "Reservar mesa",
   },
   en: {
-    title: "Sabine Bistro & Lounge menu with prices | Restaurant in Cartagena",
+    title: "Sabine Bistro & Lounge full menu with prices | Restaurant in Cartagena",
     description:
       "Sabine Bistro & Lounge menu with prices: starters, imported steaks, smoked dishes, wood-fired pizzas, desserts and signature cocktails. La Serrezuela, Cartagena's Old Town.",
-    kicker: "Our menu",
-    h1: "Menu",
-    h1em: "Sabine",
+    kicker: "Sabine menu",
+    h1: "Full",
+    h1em: "menu",
     lead: "The full menu with current prices. 2nd and 3rd floors of La Serrezuela, Cartagena's Old Town.",
     fotoAlt: "Overhead view of a Sabine table with carpaccio, steaks, smoked ribs, pasta and burrata",
     secciones: "Menu sections",
@@ -148,9 +149,11 @@ const Menu = () => {
           </a>
         </section>
 
+        <MenuNav lang={rutaLang} actual="carta" />
+
         <nav
           aria-label={t.secciones}
-          className="sticky top-20 z-30 bg-background/95 backdrop-blur border-y border-border/30 overflow-x-auto"
+          className="sticky top-20 z-30 bg-background/95 backdrop-blur border-y border-border/30 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div className="max-w-5xl mx-auto px-6 flex gap-6 py-3 whitespace-nowrap">
             {carta.cartas.flatMap((p) =>

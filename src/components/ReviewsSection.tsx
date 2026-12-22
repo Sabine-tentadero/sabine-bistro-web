@@ -4,9 +4,9 @@ import { Star, Quote } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Reseñas reales de la ficha de Google de Sabine (5 estrellas), copiadas el 6-nov-2026.
-// Calificación de la ficha ese día: 4,4 con 319 reseñas. Actualizar a mano si cambia mucho.
-const GOOGLE_RATING = { es: "4,4", en: "4.4" };
-const GOOGLE_COUNT = 319;
+// Calificación de la ficha: 4,5 con 339 reseñas (18-dic-2026). Actualizar a mano si cambia mucho.
+const GOOGLE_RATING = { es: "4,5", en: "4.5" };
+const GOOGLE_COUNT = 339;
 
 const reviews = [
   {

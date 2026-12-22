@@ -51,7 +51,7 @@ const Index = () => {
     image: OG_IMAGE,
     description: seo.description,
     servesCuisine: ["American", "French", "Bistro", "Steakhouse"],
-    hasMenu: lang === "en" ? "https://sabinebistro.com/en/menu" : "https://sabinebistro.com/menu",
+    hasMenu: lang === "en" ? "https://sabinebistro.com/en/menu/full-menu" : "https://sabinebistro.com/menu/carta",
     containedInPlace: {
       "@type": "Place",
       name: "Centro Comercial La Serrezuela",

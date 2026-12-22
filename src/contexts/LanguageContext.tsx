@@ -81,7 +81,7 @@ const translations: Record<Lang, Dict> = {
     "faq.q6": "¿Qué tipo de comida sirven?",
     "faq.a6": "Cocina de American Bistró con técnica francesa: cortes importados, cocciones en ahumador, pizzas al horno de leña, opciones vegetarianas y coctelería de autor.",
     "faq.q7": "¿Qué restaurante me recomiendan en el Centro Histórico de Cartagena?",
-    "faq.a7": "Depende del plan. Si buscas carnes, coctelería y música en vivo en el mismo lugar, Sabine es una buena opción: está en La Serrezuela, abre todos los días de 12:00 m. a 11:00 p. m. y tiene 4,4 en Google con más de 300 reseñas.",
+    "faq.a7": "Depende del plan. Si buscas carnes, coctelería y música en vivo en el mismo lugar, Sabine es una buena opción: está en La Serrezuela, abre todos los días de 12:00 m. a 11:00 p. m. y tiene 4,5 en Google con más de 330 reseñas.",
     "faq.q8": "¿Sabine tiene bar?",
     "faq.a8": "Sí. Tenemos bar y lounge con coctelería de autor, abierto todos los días hasta las 11:00 p. m., con DJ los viernes y sábados.",
     // Recomendado (bloque "mejores restaurantes en Cartagena")
@@ -97,7 +97,7 @@ const translations: Record<Lang, Dict> = {
     "rec.place.title": "En el Centro Histórico",
     "rec.place.desc": "Pisos 2 y 3 de La Serrezuela, con terraza.",
     "rec.reviews.title": "Lo que dicen",
-    "rec.reviews.desc": "4,4 en Google con más de 300 reseñas.",
+    "rec.reviews.desc": "4,5 en Google con más de 330 reseñas.",
     "rec.cta.reserve": "Reservar mesa",
     "rec.cta.menu": "Ver el menú",
     // Reservation
@@ -206,7 +206,7 @@ const translations: Record<Lang, Dict> = {
     "faq.q6": "What kind of food do you serve?",
     "faq.a6": "American Bistro cuisine with French technique: imported cuts, smoker cooking, wood-fired pizzas, vegetarian options and signature cocktails.",
     "faq.q7": "Which restaurant do you recommend in Cartagena's Old Town?",
-    "faq.a7": "It depends on your plans. If you want steaks, cocktails and live music in one place, Sabine is a good choice: it's at La Serrezuela, open every day from 12:00 p.m. to 11:00 p.m., and rated 4.4 on Google with over 300 reviews.",
+    "faq.a7": "It depends on your plans. If you want steaks, cocktails and live music in one place, Sabine is a good choice: it's at La Serrezuela, open every day from 12:00 p.m. to 11:00 p.m., and rated 4.5 on Google with over 330 reviews.",
     "faq.q8": "Does Sabine have a bar?",
     "faq.a8": "Yes. We have a bar and lounge with signature cocktails, open every day until 11:00 p.m., with a DJ on Fridays and Saturdays.",
     // Recommended ("best restaurants in Cartagena" block)
@@ -222,7 +222,7 @@ const translations: Record<Lang, Dict> = {
     "rec.place.title": "In the Old Town",
     "rec.place.desc": "Floors 2 and 3 of La Serrezuela, with a terrace.",
     "rec.reviews.title": "What guests say",
-    "rec.reviews.desc": "4.4 on Google with over 300 reviews.",
+    "rec.reviews.desc": "4.5 on Google with over 330 reviews.",
     "rec.cta.reserve": "Book a table",
     "rec.cta.menu": "See the menu",
     // Reservation
@@ -267,7 +267,7 @@ const LanguageContext = createContext<Ctx | undefined>(undefined);
 
 /** Idioma fijado por la URL (/en/… = inglés, /menu = español) o null si la página sigue la preferencia guardada. */
 export const idiomaDeRuta = (path: string): Lang | null =>
-  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/brunch" || path === "/carnes" || path === "/new-light" ? "es" : null;
+  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/menu/carta" || path === "/brunch" || path === "/carnes" || path === "/new-light" ? "es" : null;
 
 export const LanguageProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
   // La primera pintura usa el idioma de la URL (español por defecto), igual que el HTML prerenderizado,

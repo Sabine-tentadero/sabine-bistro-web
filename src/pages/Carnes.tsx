@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import LocationSection from "@/components/LocationSection";
 import ReservationSection from "@/components/ReservationSection";
 import Footer from "@/components/Footer";
+import MenuNav from "@/components/MenuNav";
 import { trackReservationClick, type ReserveLocation } from "@/lib/gtm";
 import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
 import { formatoPrecio, ofertas, RUTA_MENU } from "@/lib/carta";
@@ -228,6 +229,8 @@ const Carnes = () => {
             </div>
           </div>
         </section>
+
+        <MenuNav lang={lang} actual="carnes" />
 
         <section id="cortes" className="bg-background py-16 md:py-28 px-6 md:px-12 scroll-mt-16">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-start">

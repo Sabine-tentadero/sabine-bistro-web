@@ -10,6 +10,7 @@ import BrunchGallery from "@/components/BrunchGallery";
 import LocationSection from "@/components/LocationSection";
 import BrunchCTA from "@/components/BrunchCTA";
 import Footer from "@/components/Footer";
+import MenuNav from "@/components/MenuNav";
 import { trackWhatsAppClick } from "@/lib/gtm";
 
 const WHATSAPP_BRUNCH =
@@ -122,6 +123,7 @@ const Brunch = () => {
           onCtaClick={() => trackWhatsAppClick("brunch_hero_cta")}
           video={{ src: "/videos/brunch-hero.mp4", poster: "/videos/brunch-hero-poster.jpg", vertical: true }}
         />
+        <MenuNav lang={lang} actual="brunch" />
         <BrunchAbout />
         <BrunchMenu />
         <BrunchGallery />

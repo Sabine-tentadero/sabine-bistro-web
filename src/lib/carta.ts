@@ -92,5 +92,5 @@ export const ofertas = (i: ItemCarta) =>
       ? { offers: i.precios.map((p) => ({ "@type": "Offer", name: p.etiqueta, price: p.precio, priceCurrency: "COP" })) }
       : {};
 
-/** Ruta del menú en cada idioma (hreflang). */
-export const RUTA_MENU: Record<Lang, string> = { es: "/menu", en: "/en/menu" };
+/** Ruta de la carta completa en cada idioma (hreflang). Desde el 22-dic-2026 /menu es la página de entrada a las cartas. */
+export const RUTA_MENU: Record<Lang, string> = { es: "/menu/carta", en: "/en/menu/full-menu" };

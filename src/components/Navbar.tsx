@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import logoGold from "@/assets/logo-gold-transparent.png";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -8,6 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { trackReservationClick, trackWhatsAppClick, type WhatsAppLocation } from "@/lib/gtm";
 import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
 import { NEW_LIGHT } from "@/data/newLight";
+import { CARTAS, RUTA_HUB } from "@/data/menuCartas";
 import { newLightWhatsAppHref, trackNewLightClick, useNewLightPhase } from "./NewLightShowcase";
 
 type CtaVariant = "precompro" | "brunch" | "contacto" | "newlight";
@@ -36,12 +37,22 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
     onNewLightPage ? "ring-1 ring-primary ring-offset-2 ring-offset-background" : ""
   }`;
 
-  const navLinks = [
+  // "Menú" abre un desplegable con las cartas (como en la web de NIA) y su enlace lleva a la página de entrada /menu.
+  const menuChildren = CARTAS.map((c) => ({ key: c.key, label: c.nombre[lang], href: c.ruta[lang] }));
+  const navLinks: { label: string; href: string; children?: typeof menuChildren; activeOn?: string[] }[] = [
     { label: t("nav.home"), href: lang === "en" ? "/en/" : "/" },
-    { label: t("nav.menu"), href: lang === "en" ? "/en/menu" : "/menu" },
+    {
+      label: t("nav.menu"),
+      href: RUTA_HUB[lang],
+      children: menuChildren,
+      // Brunch tiene su propio enlace arriba: en /brunch se marca ese, no "Menú".
+      activeOn: menuChildren.filter((c) => c.key !== "brunch").map((c) => c.href),
+    },
     { label: t("nav.brunch"), href: lang === "en" ? "/en/brunch" : "/brunch" },
     { label: t("nav.contact"), href: "/contacto" },
   ];
+  const esActivo = (link: (typeof navLinks)[number]) =>
+    location.pathname === link.href || (link.activeOn?.includes(location.pathname) ?? false);
 
   const ctaConfig = {
     precompro: {
@@ -94,17 +105,41 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
         {/* Desktop */}
         <div className="hidden lg:flex items-center gap-10">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.href;
+            const isActive = esActivo(link);
+            const clase = `font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-500 ${
+              isActive ? "text-primary" : "text-foreground/50 hover:text-foreground"
+            }`;
+            if (!link.children) {
+              return (
+                <Link key={link.href} to={link.href} className={clase}>
+                  {link.label}
+                </Link>
+              );
+            }
             return (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`font-body text-[10px] tracking-[0.2em] uppercase transition-colors duration-500 ${
-                  isActive ? "text-primary" : "text-foreground/50 hover:text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
+              <div key={link.href} className="relative group flex items-center">
+                <Link to={link.href} className={`${clase} inline-flex items-center gap-1`} aria-haspopup="true">
+                  {link.label}
+                  <ChevronDown size={11} aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-180" />
+                </Link>
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-5 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-300">
+                  <ul className="min-w-[210px] bg-background/95 backdrop-blur-md border border-border/40 py-3">
+                    {link.children.map((c) => (
+                      <li key={c.href}>
+                        <Link
+                          to={c.href}
+                          aria-current={location.pathname === c.href ? "page" : undefined}
+                          className={`block px-6 py-2.5 whitespace-nowrap font-body text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                            location.pathname === c.href ? "text-primary" : "text-foreground/60 hover:text-primary"
+                          }`}
+                        >
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             );
           })}
           {showNewLight && (
@@ -152,18 +187,36 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
           >
             <div className="flex flex-col items-center py-10 gap-6">
               {navLinks.map((link) => {
-                const isActive = location.pathname === link.href;
+                const isActive = esActivo(link);
                 return (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`font-body text-[11px] tracking-[0.2em] uppercase transition-colors ${
-                      isActive ? "text-primary" : "text-foreground/50 hover:text-foreground"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
+                  <div key={link.href} className="flex flex-col items-center gap-3">
+                    <Link
+                      to={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`font-body text-[11px] tracking-[0.2em] uppercase transition-colors ${
+                        isActive ? "text-primary" : "text-foreground/50 hover:text-foreground"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                    {link.children && (
+                      <ul className="flex flex-col items-center gap-3">
+                        {link.children.map((c) => (
+                          <li key={c.href}>
+                            <Link
+                              to={c.href}
+                              onClick={() => setMobileOpen(false)}
+                              className={`font-body text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                                location.pathname === c.href ? "text-primary" : "text-foreground/40 hover:text-foreground"
+                              }`}
+                            >
+                              — {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 );
               })}
               <a
