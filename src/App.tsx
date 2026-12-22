@@ -9,6 +9,8 @@ import Brunch from "./pages/Brunch";
 import Menu from "./pages/Menu";
 import MenuHub from "./pages/MenuHub";
 import PaginaCategoria from "./components/PaginaCategoria";
+import PaginaOcasion from "@/components/PaginaOcasion";
+import { ROMANTICA, CUMPLEANOS, MUSICA_EN_VIVO } from "@/data/ocasiones";
 import { MARISCOS } from "./data/mariscos";
 import { HAMBURGUESAS_PAGINA } from "./data/hamburguesas";
 import Carnes from "./pages/Carnes";
@@ -73,6 +75,12 @@ export const AppRoutes = () => (
             <Route path="/en/seafood" element={<PaginaCategoria config={MARISCOS} />} />
             <Route path="/hamburguesas" element={<PaginaCategoria config={HAMBURGUESAS_PAGINA} />} />
             <Route path="/en/burgers" element={<PaginaCategoria config={HAMBURGUESAS_PAGINA} />} />
+            <Route path="/cena-romantica" element={<PaginaOcasion config={ROMANTICA} />} />
+            <Route path="/en/romantic-dinner" element={<PaginaOcasion config={ROMANTICA} />} />
+            <Route path="/cumpleanos" element={<PaginaOcasion config={CUMPLEANOS} />} />
+            <Route path="/en/birthday-celebrations" element={<PaginaOcasion config={CUMPLEANOS} />} />
+            <Route path="/musica-en-vivo" element={<PaginaOcasion config={MUSICA_EN_VIVO} />} />
+            <Route path="/en/live-music" element={<PaginaOcasion config={MUSICA_EN_VIVO} />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/politica-de-datos" element={<PoliticaDatos />} />
             <Route path="/new-light" element={<NewLight />} />

@@ -50,13 +50,13 @@ const translations: Record<Lang, Dict> = {
     "occ.title": "Un plan para cada ocasión en Cartagena",
     "occ.romantic.title": "Cena romántica",
     "occ.romantic.desc": "Luz baja, terraza y jazz los jueves y domingos.",
-    "occ.romantic.cta": "Reservar mesa",
+    "occ.romantic.cta": "Planear la cena",
     "occ.events.title": "Cumpleaños y celebraciones",
     "occ.events.desc": "Mesas para grupos y eventos privados o corporativos.",
-    "occ.events.cta": "Cotizar evento",
-    "occ.meat.title": "Carnes y ahumados",
-    "occ.meat.desc": "Cortes importados y cocciones lentas en ahumador.",
-    "occ.meat.cta": "Ver cortes y precios",
+    "occ.events.cta": "Celebrar en Sabine",
+    "occ.music.title": "Noches de jazz y DJ",
+    "occ.music.desc": "Jazz & Blues los jueves y domingos; DJ los viernes y sábados.",
+    "occ.music.cta": "Ver la programación",
     "occ.brunch.title": "Brunch de los sábados",
     "occ.brunch.desc": "De 10:30 a. m. a 1:30 p. m., dulce y salado, con coctelería.",
     "occ.brunch.cta": "Ver el brunch",
@@ -175,13 +175,13 @@ const translations: Record<Lang, Dict> = {
     "occ.title": "A plan for every occasion in Cartagena",
     "occ.romantic.title": "Romantic dinner",
     "occ.romantic.desc": "Low lights, terrace and jazz on Thursdays and Sundays.",
-    "occ.romantic.cta": "Book a table",
+    "occ.romantic.cta": "Plan your dinner",
     "occ.events.title": "Birthdays and celebrations",
     "occ.events.desc": "Tables for groups and private or corporate events.",
-    "occ.events.cta": "Plan an event",
-    "occ.meat.title": "Steaks and smoked dishes",
-    "occ.meat.desc": "Imported cuts and slow smoker cooking.",
-    "occ.meat.cta": "See steaks and prices",
+    "occ.events.cta": "Celebrate at Sabine",
+    "occ.music.title": "Jazz and DJ nights",
+    "occ.music.desc": "Jazz & Blues on Thursdays and Sundays; a DJ on Fridays and Saturdays.",
+    "occ.music.cta": "See the lineup",
     "occ.brunch.title": "Saturday brunch",
     "occ.brunch.desc": "10:30 a.m. to 1:30 p.m., sweet and savory, with cocktails.",
     "occ.brunch.cta": "See the brunch",
@@ -267,7 +267,7 @@ const LanguageContext = createContext<Ctx | undefined>(undefined);
 
 /** Idioma fijado por la URL (/en/… = inglés, /menu = español) o null si la página sigue la preferencia guardada. */
 export const idiomaDeRuta = (path: string): Lang | null =>
-  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/menu/carta" || path === "/brunch" || path === "/carnes" || path === "/mariscos" || path === "/hamburguesas" || path === "/new-light" ? "es" : null;
+  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/menu/carta" || path === "/brunch" || path === "/carnes" || path === "/mariscos" || path === "/hamburguesas" || path === "/cena-romantica" || path === "/cumpleanos" || path === "/musica-en-vivo" || path === "/new-light" ? "es" : null;
 
 export const LanguageProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
   // La primera pintura usa el idioma de la URL (español por defecto), igual que el HTML prerenderizado,

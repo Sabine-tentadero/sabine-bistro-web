@@ -2,36 +2,27 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { trackReservationClick } from "@/lib/gtm";
-import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
-import { RUTA_CARNES } from "@/data/carnes";
+import { ROMANTICA, CUMPLEANOS, MUSICA_EN_VIVO } from "@/data/ocasiones";
+import { RUTA_BRUNCH } from "@/data/menuCartas";
 import terraceImg from "@/assets/ocasion-cena-romantica.jpg";
-import eventsImg from "@/assets/ocasion-celebraciones.jpg";
-import steakImg from "@/assets/ocasion-carnes.jpg";
 import brunchImg from "@/assets/ocasion-brunch.jpg";
+import type { Lang } from "@/contexts/LanguageContext";
 
-type Occasion = {
-  key: string;
-  img: string;
-  to?: string;
-  external?: boolean;
-};
-
-const occasions: Occasion[] = [
-  { key: "romantic", img: terraceImg, external: true },
-  { key: "events", img: eventsImg, to: "/contacto" },
-  { key: "meat", img: steakImg, to: RUTA_CARNES.es },
-  { key: "brunch", img: brunchImg, to: "/brunch" },
+// Cada tarjeta lleva a la página de su ocasión (22-dic-2026).
+const occasions: { key: string; img: string; ruta: Record<Lang, string> }[] = [
+  { key: "romantic", img: terraceImg, ruta: ROMANTICA.ruta },
+  { key: "events", img: "/ocasiones/cumpleanos-celebracion-sabine-600.webp", ruta: CUMPLEANOS.ruta },
+  { key: "music", img: "/ocasiones/musica-en-vivo-sabine-600.webp", ruta: MUSICA_EN_VIVO.ruta },
+  { key: "brunch", img: brunchImg, ruta: RUTA_BRUNCH },
 ];
 
 const OccasionsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { t, lang } = useLanguage();
-  const precomproUrl = usePrecomproUrl();
 
   const ctaClass =
-    "inline-block mt-5 font-body text-[10px] tracking-[0.3em] uppercase text-primary/90 hover:text-primary border-b border-primary/40 hover:border-primary pb-1 transition-colors duration-500";
+    "inline-block font-body text-[10px] tracking-[0.3em] uppercase text-primary/90 hover:text-primary border-b border-primary/40 hover:border-primary pb-1 transition-colors duration-500";
 
   return (
     <section id="ocasiones" className="section-padding bg-background" ref={ref}>
@@ -67,41 +58,31 @@ const OccasionsSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + i * 0.12 }}
-              className="group bg-card/40 border border-border/60 overflow-hidden text-center"
+              className="group bg-card/40 border border-border/60 overflow-hidden text-center flex flex-col"
             >
               <div className="h-56 overflow-hidden">
-                <img
-                  src={o.img}
-                  alt={t(`occ.${o.key}.title`)}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <Link to={o.ruta[lang]} tabIndex={-1} aria-hidden="true">
+                  <img
+                    src={o.img}
+                    alt={t(`occ.${o.key}.title`)}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </Link>
               </div>
-              <div className="p-6">
+              <div className="p-6 flex flex-col flex-1">
                 <h3 className="font-display text-xl md:text-2xl italic text-foreground/90 mb-3">
                   {t(`occ.${o.key}.title`)}
                 </h3>
-                <p className="font-elegant text-sm md:text-base text-foreground/60 leading-relaxed">
+                <p className="font-elegant text-sm md:text-base text-foreground/60 leading-relaxed mb-5">
                   {t(`occ.${o.key}.desc`)}
                 </p>
-                {o.external ? (
-                  <a
-                    href={precomproUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      refreshPrecomproHrefOnClick(e);
-                      trackReservationClick("occasions_cta");
-                    }}
-                    className={ctaClass}
-                  >
-                    {t(`occ.${o.key}.cta`)}
-                  </a>
-                ) : (
-                  <Link to={lang === "en" && o.key === "meat" ? RUTA_CARNES.en : lang === "en" && o.key === "brunch" ? `/en${o.to}` : o.to!} className={ctaClass}>
-                    {t(`occ.${o.key}.cta`)}
-                  </Link>
-                )}
+                <Link
+                  to={o.ruta[lang]}
+                  className={`${ctaClass} mt-auto self-center`}
+                >
+                  {t(`occ.${o.key}.cta`)}
+                </Link>
               </div>
             </motion.article>
           ))}
