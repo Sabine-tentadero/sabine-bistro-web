@@ -37,9 +37,9 @@ export const CARTAS: CartaMenu[] = [
   {
     key: "carnes",
     ruta: RUTA_CARNES,
-    nombre: { es: "Carnes", en: "Steakhouse" },
+    nombre: { es: "Steak house", en: "Steakhouse" },
     desc: {
-      es: "Cortes Angus a la parrilla y costillas y brisket ahumados con leña.",
+      es: "Restaurante de carnes: cortes Angus a la parrilla y costillas y brisket ahumados con leña.",
       en: "Grilled Angus steaks, plus ribs and brisket smoked over firewood.",
     },
     foto: "/carnes/ny-steak-sabine-cartagena-600.webp",

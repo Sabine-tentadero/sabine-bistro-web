@@ -23,11 +23,11 @@ const [aMin, aMax] = rango(RANGO.ahumados);
 
 const TEXTOS = {
   es: {
-    title: "Restaurante de carnes en Cartagena | Cortes Angus y ahumados · Sabine",
-    description: `Restaurante de carnes en el Centro Histórico de Cartagena: rib eye, NY steak, picanha, costillas y brisket ahumados con leña. Cortes desde ${cMin}. Reserva en línea.`,
+    title: "Steak house en Cartagena | Restaurante de carnes · Sabine",
+    description: `Steak house y restaurante de carnes en el Centro Histórico de Cartagena: rib eye, NY steak y picanha Angus, costillas y brisket ahumados con leña. Cortes desde ${cMin}. Reserva en línea.`,
     kicker: "La Serrezuela · Centro Histórico",
-    h1: "Restaurante de carnes en Cartagena",
-    lead: "Cortes Angus certificado y costillas ahumadas con leña hasta 10 horas. Abierto todos los días desde el mediodía.",
+    h1: "Steak house en Cartagena",
+    lead: "Restaurante de carnes en el Centro Histórico: cortes Angus certificado y costillas ahumadas con leña hasta 10 horas. Abierto todos los días desde el mediodía.",
     desde: `Cortes desde ${cMin}`,
     google: `${GOOGLE.nota.es} en Google · ${GOOGLE.total} reseñas`,
     reservar: "Reservar mesa",
@@ -163,7 +163,7 @@ const Carnes = () => {
     url,
     image: OG_IMAGE,
     description: t.description,
-    servesCuisine: lang === "es" ? ["Carnes", "Ahumados", "Americana"] : ["Steakhouse", "Barbecue", "American"],
+    servesCuisine: lang === "es" ? ["Steak house", "Carnes", "Ahumados", "Americana"] : ["Steakhouse", "Barbecue", "American"],
     priceRange: "$$$",
     telephone: "+57 318 353 4907",
     acceptsReservations: true,
