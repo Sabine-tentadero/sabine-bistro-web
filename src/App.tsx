@@ -8,6 +8,9 @@ import Index from "./pages/Index";
 import Brunch from "./pages/Brunch";
 import Menu from "./pages/Menu";
 import MenuHub from "./pages/MenuHub";
+import PaginaCategoria from "./components/PaginaCategoria";
+import { MARISCOS } from "./data/mariscos";
+import { HAMBURGUESAS_PAGINA } from "./data/hamburguesas";
 import Carnes from "./pages/Carnes";
 import Contacto from "./pages/Contacto";
 import PoliticaDatos from "./pages/PoliticaDatos";
@@ -66,6 +69,10 @@ export const AppRoutes = () => (
             <Route path="/en/brunch" element={<Brunch />} />
             <Route path="/carnes" element={<Carnes />} />
             <Route path="/en/steakhouse" element={<Carnes />} />
+            <Route path="/mariscos" element={<PaginaCategoria config={MARISCOS} />} />
+            <Route path="/en/seafood" element={<PaginaCategoria config={MARISCOS} />} />
+            <Route path="/hamburguesas" element={<PaginaCategoria config={HAMBURGUESAS_PAGINA} />} />
+            <Route path="/en/burgers" element={<PaginaCategoria config={HAMBURGUESAS_PAGINA} />} />
             <Route path="/contacto" element={<Contacto />} />
             <Route path="/politica-de-datos" element={<PoliticaDatos />} />
             <Route path="/new-light" element={<NewLight />} />

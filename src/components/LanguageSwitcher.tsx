@@ -3,7 +3,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { RUTA_MENU } from "@/lib/carta";
 import { RUTA_CARNES } from "@/data/carnes";
 import { NEW_LIGHT } from "@/data/newLight";
-import { RUTA_HUB } from "@/data/menuCartas";
+import { CARTAS, RUTA_HUB } from "@/data/menuCartas";
 
 interface Props {
   className?: string;
@@ -29,6 +29,8 @@ const LanguageSwitcher = ({ className = "" }: Props) => {
     if (pathname === RUTA_MENU.es || pathname === RUTA_MENU.en) navigate(RUTA_MENU[nuevo]);
     // Igual las carnes (/carnes · /en/steakhouse).
     if (pathname === RUTA_CARNES.es || pathname === RUTA_CARNES.en) navigate(RUTA_CARNES[nuevo]);
+    // Las demás cartas del menú (mariscos, hamburguesas…): cada una tiene su par de URLs en menuCartas.ts.
+    for (const c of CARTAS) if (pathname === c.ruta.es || pathname === c.ruta.en) navigate(c.ruta[nuevo]);
     // Igual con la página de NEW LIGHT (/new-light · /en/new-light).
     if (pathname === NEW_LIGHT.rutas.es || pathname === NEW_LIGHT.rutas.en) navigate(NEW_LIGHT.rutas[nuevo]);
   };

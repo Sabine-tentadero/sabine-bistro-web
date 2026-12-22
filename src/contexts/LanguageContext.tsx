@@ -267,7 +267,7 @@ const LanguageContext = createContext<Ctx | undefined>(undefined);
 
 /** Idioma fijado por la URL (/en/… = inglés, /menu = español) o null si la página sigue la preferencia guardada. */
 export const idiomaDeRuta = (path: string): Lang | null =>
-  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/menu/carta" || path === "/brunch" || path === "/carnes" || path === "/new-light" ? "es" : null;
+  path === "/en" || path.startsWith("/en/") ? "en" : path === "/" || path === "/menu" || path === "/menu/carta" || path === "/brunch" || path === "/carnes" || path === "/mariscos" || path === "/hamburguesas" || path === "/new-light" ? "es" : null;
 
 export const LanguageProvider = ({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) => {
   // La primera pintura usa el idioma de la URL (español por defecto), igual que el HTML prerenderizado,

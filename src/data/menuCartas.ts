@@ -4,11 +4,13 @@
 import type { Lang } from "@/contexts/LanguageContext";
 import { RUTA_MENU } from "@/lib/carta";
 import { RUTA_CARNES } from "@/data/carnes";
+import { RUTA_MARISCOS } from "@/data/mariscos";
+import { RUTA_HAMBURGUESAS } from "@/data/hamburguesas";
 
 export const RUTA_HUB: Record<Lang, string> = { es: "/menu", en: "/en/menu" };
 export const RUTA_BRUNCH: Record<Lang, string> = { es: "/brunch", en: "/en/brunch" };
 
-export type CartaKey = "carta" | "carnes" | "brunch";
+export type CartaKey = "carta" | "carnes" | "mariscos" | "hamburguesas" | "brunch";
 
 export interface CartaMenu {
   key: CartaKey;
@@ -46,6 +48,34 @@ export const CARTAS: CartaMenu[] = [
     alt: {
       es: "NY steak a la parrilla con ensalada verde y ajo rostizado en Sabine",
       en: "Grilled NY strip with green salad and roasted garlic at Sabine",
+    },
+  },
+  {
+    key: "mariscos",
+    ruta: RUTA_MARISCOS,
+    nombre: { es: "Mariscos", en: "Seafood" },
+    desc: {
+      es: "Sea food: langostinos jumbo, langosta de temporada, salmón y pesca del día.",
+      en: "Jumbo prawns, seasonal lobster, salmon and catch of the day.",
+    },
+    foto: "/mariscos/langostinos-a-la-parrilla-sabine-cartagena-600.webp",
+    alt: {
+      es: "Langostinos jumbo a la parrilla en Sabine",
+      en: "Grilled jumbo prawns at Sabine",
+    },
+  },
+  {
+    key: "hamburguesas",
+    ruta: RUTA_HAMBURGUESAS,
+    nombre: { es: "Hamburguesas", en: "Burgers" },
+    desc: {
+      es: "Hamburguesas 100 % Angus de 190 g y sándwiches de picanha y costilla ahumada.",
+      en: "190 g (7 oz) 100% Angus burgers, plus picanha and smoked rib sandwiches.",
+    },
+    foto: "/hamburguesas/hamburguesa-angus-sabine-cartagena-600.webp",
+    alt: {
+      es: "Hamburguesa Angus con queso cheddar en Sabine",
+      en: "Angus cheeseburger at Sabine",
     },
   },
   {

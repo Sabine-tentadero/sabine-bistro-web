@@ -6,7 +6,7 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { AppRoutes, Providers } from "./App";
 import { idiomaDeRuta } from "./contexts/LanguageContext";
 
-export const rutasPrerender = ["/", "/en/", "/menu", "/en/menu", "/menu/carta", "/en/menu/full-menu", "/brunch", "/en/brunch", "/carnes", "/en/steakhouse", "/contacto", "/politica-de-datos"];
+export const rutasPrerender = ["/", "/en/", "/menu", "/en/menu", "/menu/carta", "/en/menu/full-menu", "/brunch", "/en/brunch", "/carnes", "/en/steakhouse", "/mariscos", "/en/seafood", "/hamburguesas", "/en/burgers", "/contacto", "/politica-de-datos"];
 
 export function render(url: string) {
   const contexto: { helmet?: HelmetServerState } = {};

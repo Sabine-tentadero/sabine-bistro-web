@@ -16,9 +16,9 @@ const OG_IMAGE = `${SITE}/hero-pagina-menu-sabine.jpg`;
 
 const TEXTOS = {
   es: {
-    title: "Menú de Sabine Bistró & Lounge | Carta, carnes y brunch en Cartagena",
+    title: "Menú de Sabine | Steak house, mariscos, hamburguesas y brunch en Cartagena",
     description:
-      "Menú de Sabine Bistró & Lounge en La Serrezuela, Centro Histórico de Cartagena: carta completa con precios, cortes Angus y ahumados, y brunch all you can eat los sábados.",
+      "Menú de Sabine Bistró & Lounge en La Serrezuela, Centro Histórico de Cartagena: carta completa con precios, steak house, mariscos, hamburguesas Angus y brunch all you can eat los sábados.",
     kicker: "La Serrezuela · Centro Histórico",
     h1: "Menú",
     h1em: "Sabine",
@@ -29,9 +29,9 @@ const TEXTOS = {
     inicio: "Inicio",
   },
   en: {
-    title: "Sabine Bistro & Lounge menu | Full menu, steakhouse and brunch in Cartagena",
+    title: "Sabine menu | Steakhouse, seafood, burgers and brunch in Cartagena",
     description:
-      "Sabine Bistro & Lounge menu at La Serrezuela, Cartagena's Old Town: full menu with prices, Angus steaks and smoked meats, and all-you-can-eat Saturday brunch.",
+      "Sabine Bistro & Lounge menu at La Serrezuela, Cartagena's Old Town: full menu with prices, steakhouse, seafood, Angus burgers and all-you-can-eat Saturday brunch.",
     kicker: "La Serrezuela · Old Town",
     h1: "Menu",
     h1em: "Sabine",
@@ -111,7 +111,7 @@ const MenuHub = () => {
         </section>
 
         <section className="px-6 md:px-12 pb-20 md:pb-28">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {CARTAS.map((c, i) => (
               <Link key={c.key} to={c.ruta[lang]} className="group block">
                 <div className="relative overflow-hidden aspect-[4/5] bg-card">

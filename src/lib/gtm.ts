@@ -30,7 +30,11 @@ export type ReserveLocation =
   | "menu_cta"
   | "carnes_hero_cta"
   | "carnes_menu_cta"
-  | "menu_hub_cta";
+  | "menu_hub_cta"
+  | "mariscos_hero_cta"
+  | "mariscos_menu_cta"
+  | "hamburguesas_hero_cta"
+  | "hamburguesas_menu_cta";
 
 export type WhatsAppLocation = string;
 
