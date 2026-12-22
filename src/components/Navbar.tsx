@@ -45,10 +45,9 @@ const Navbar = ({ ctaVariant = "precompro" }: NavbarProps) => {
       label: t("nav.menu"),
       href: RUTA_HUB[lang],
       children: menuChildren,
-      // Brunch tiene su propio enlace arriba: en /brunch se marca ese, no "Menú".
-      activeOn: menuChildren.filter((c) => c.key !== "brunch").map((c) => c.href),
+      // Brunch va solo dentro del desplegable (22-dic-2026): en /brunch también se marca "Menú".
+      activeOn: menuChildren.map((c) => c.href),
     },
-    { label: t("nav.brunch"), href: lang === "en" ? "/en/brunch" : "/brunch" },
     { label: t("nav.contact"), href: "/contacto" },
   ];
   const esActivo = (link: (typeof navLinks)[number]) =>
