@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
+import { RUTA_HUB } from "@/data/menuCartas";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
@@ -45,61 +47,27 @@ const Brunch = () => {
     },
   }[lang];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Sabine Bistro & Lounge",
+  // El horario del brunch va en la descripción de su menú: como horario del restaurante diría que solo abre los sábados.
+  const jsonLd = grafo({
+    lang,
     url,
+    ...seo,
     image: OG_IMAGE,
-    description: seo.description,
-    servesCuisine: ["Brunch", "American Bistro", "Contemporary"],
-    priceRange: "$$$",
-    telephone: "+57 318 353 4907",
-    acceptsReservations: WHATSAPP_BRUNCH,
-    hasMenu: {
-      "@type": "Menu",
-      name: "Late Morning · All you can eat",
-      url: `${url}#menu-brunch`,
-      hasMenuSection: {
-        "@type": "MenuSection",
-        name: "Brunch",
-        hasMenuItem: [
-          { name: lang === "es" ? "Brunch por persona" : "Brunch per person", precio: PRECIOS_BRUNCH.adulto },
-          { name: lang === "es" ? "Brunch niños (hasta 10 años)" : "Kids brunch (up to 10 years old)", precio: PRECIOS_BRUNCH.nino },
-        ].map(({ name, precio }) => ({
-          "@type": "MenuItem",
-          name,
-          offers: { "@type": "Offer", price: precio, priceCurrency: "COP" },
-        })),
-      },
+    migas: [[lang === "es" ? "Menú" : "Menu", SITE + RUTA_HUB[lang]], ["Brunch", url]],
+    menu: {
+      nombre: "Late Morning · All you can eat",
+      descripcion: lang === "es" ? "Sábados de 10:30 a. m. a 1:30 p. m. Precios más impuesto al consumo." : "Saturdays from 10:30 a.m. to 1:30 p.m. Prices plus consumption tax.",
+      secciones: [
+        {
+          nombre: "Brunch",
+          platos: [
+            { nombre: lang === "es" ? "Brunch por persona" : "Brunch per person", item: { precio: PRECIOS_BRUNCH.adulto, precios: null } },
+            { nombre: lang === "es" ? "Brunch niños (hasta 10 años)" : "Kids brunch (up to 10 years old)", item: { precio: PRECIOS_BRUNCH.nino, precios: null } },
+          ],
+        },
+      ],
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-      addressLocality: "Cartagena de Indias",
-      addressRegion: "Bolívar",
-      postalCode: "130001",
-      addressCountry: "CO",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 10.423,
-      longitude: -75.551,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:30",
-        closes: "13:30",
-      },
-    ],
-    sameAs: [
-      "https://www.instagram.com/sabinebistro/",
-      "https://www.facebook.com/sabinebistro/",
-      "https://www.youtube.com/@SabineBistro",
-    ],
-  };
+  });
 
   return (
     <>

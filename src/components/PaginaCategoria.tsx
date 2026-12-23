@@ -5,6 +5,8 @@ import { useEffect, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Star } from "lucide-react";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
+import { CARTAS, RUTA_HUB } from "@/data/menuCartas";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import MenuNav from "@/components/MenuNav";
@@ -16,7 +18,7 @@ import {
   usePrecomproUrl,
   refreshPrecomproHrefOnClick,
 } from "@/lib/attribution";
-import { formatoPrecio, ofertas, RUTA_MENU } from "@/lib/carta";
+import { formatoPrecio, RUTA_MENU } from "@/lib/carta";
 import { GOOGLE } from "@/data/carnes";
 import type {
   FotoCategoria,
@@ -141,62 +143,25 @@ const PaginaCategoria = ({ config }: { config: PaginaCategoriaConfig }) => {
     </a>
   );
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Sabine Bistró & Lounge",
+  const jsonLd = grafo({
+    lang,
     url,
-    image: ogImage,
+    title: t.title,
     description: t.description,
-    servesCuisine: config.cocina[lang],
-    priceRange: "$$$",
-    telephone: "+57 318 353 4907",
-    acceptsReservations: true,
-    hasMenu: {
-      "@type": "Menu",
-      url: SITE + RUTA_MENU[lang],
-      inLanguage: lang,
-      hasMenuSection: config.secciones.map((s) => ({
-        "@type": "MenuSection",
-        name: s.titulo[lang],
-        hasMenuItem: s.platos.map((p) => ({
-          "@type": "MenuItem",
-          name: p.nombre[lang],
-          description: p.desc[lang],
-          ...ofertas(p.item[lang]),
-        })),
+    image: ogImage,
+    migas: [
+      [lang === "es" ? "Menú" : "Menu", SITE + RUTA_HUB[lang]],
+      [CARTAS.find((c) => c.key === config.key)!.nombre[lang], url],
+    ],
+    faq: t.faq,
+    menu: {
+      nombre: t.h1,
+      secciones: config.secciones.map((s) => ({
+        nombre: s.titulo[lang],
+        platos: s.platos.map((p) => ({ nombre: p.nombre[lang], desc: p.desc[lang], item: p.item[lang] })),
       })),
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-      addressLocality: "Cartagena de Indias",
-      addressRegion: "Bolívar",
-      postalCode: "130001",
-      addressCountry: "CO",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "12:00",
-        closes: "23:00",
-      },
-    ],
-    sameAs: [
-      "https://www.instagram.com/sabinebistro/",
-      "https://www.facebook.com/sabinebistro/",
-      "https://www.youtube.com/@SabineBistro",
-    ],
-  };
+  });
 
   const h2 =
     "font-display text-3xl md:text-4xl font-light text-foreground/95 leading-tight";

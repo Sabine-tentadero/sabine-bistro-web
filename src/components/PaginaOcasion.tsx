@@ -4,6 +4,7 @@ import { useEffect, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Star } from "lucide-react";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import LocationSection from "@/components/LocationSection";
@@ -115,75 +116,15 @@ const PaginaOcasion = ({ config }: { config: PaginaOcasionConfig }) => {
       </a>
     ) : null;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Restaurant",
-        name: "Sabine Bistró & Lounge",
-        url,
-        image: SITE + config.og,
-        description: t.description,
-        priceRange: "$$$",
-        telephone: "+57 318 353 4907",
-        acceptsReservations: true,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-          addressLocality: "Cartagena de Indias",
-          addressRegion: "Bolívar",
-          postalCode: "130001",
-          addressCountry: "CO",
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
-            ],
-            opens: "12:00",
-            closes: "23:00",
-          },
-        ],
-        sameAs: [
-          "https://www.instagram.com/sabinebistro/",
-          "https://www.facebook.com/sabinebistro/",
-          "https://www.youtube.com/@SabineBistro",
-        ],
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: t.inicio,
-            item: SITE + inicio,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: config.nombre[lang],
-            item: url,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: t.faq.map(([q, a]) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
-      },
-    ],
-  };
+  const jsonLd = grafo({
+    lang,
+    url,
+    title: t.title,
+    description: t.description,
+    image: SITE + config.og,
+    migas: [[config.nombre[lang], url]],
+    faq: t.faq,
+  });
 
   const h2 =
     "font-display text-3xl md:text-4xl font-light text-foreground/95 leading-tight";

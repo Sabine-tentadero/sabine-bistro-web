@@ -1,11 +1,9 @@
 // Navegación de las cartas (22-dic-2026, como en la web de NIA). Va debajo de la portada de cada carta:
-// 1. Migas de pan: Inicio › Menú › carta actual (con su BreadcrumbList para Google).
+// 1. Migas de pan: Inicio › Menú › carta actual (su BreadcrumbList va en src/lib/schema.ts).
 // 2. Pestañas: pasar de una carta a otra sin volver a la página de entrada.
 import { Link } from "react-router-dom";
 import type { Lang } from "@/contexts/LanguageContext";
 import { CARTAS, RUTA_HUB, type CartaKey } from "@/data/menuCartas";
-
-const SITE = "https://sabinebistro.com";
 
 interface Props {
   lang: Lang;
@@ -17,16 +15,6 @@ const MenuNav = ({ lang, actual }: Props) => {
   const inicio = es ? "/" : "/en/";
   const carta = CARTAS.find((c) => c.key === actual)!;
   const menu = es ? "Menú" : "Menu";
-
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: es ? "Inicio" : "Home", item: SITE + inicio },
-      { "@type": "ListItem", position: 2, name: menu, item: SITE + RUTA_HUB[lang] },
-      { "@type": "ListItem", position: 3, name: carta.nombre[lang], item: SITE + carta.ruta[lang] },
-    ],
-  };
 
   return (
     <div className="bg-background border-b border-border/30">
@@ -69,7 +57,6 @@ const MenuNav = ({ lang, actual }: Props) => {
           </div>
         </nav>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     </div>
   );
 };

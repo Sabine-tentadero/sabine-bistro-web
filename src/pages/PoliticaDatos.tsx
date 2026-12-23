@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { grafo } from "@/lib/schema";
 import Seo from "@/components/Seo";
+
+const URL_POLITICA = "https://sabinebistro.com/politica-de-datos";
 
 const PoliticaDatos = () => {
   return (
@@ -9,7 +12,14 @@ const PoliticaDatos = () => {
         lang="es"
         title="Política de tratamiento de datos | Sabine Bistro & Lounge"
         description="Política de tratamiento de datos personales de Sabine Bistro & Lounge (Ley 1581 de 2012)."
-        canonical="https://sabinebistro.com/politica-de-datos"
+        canonical={URL_POLITICA}
+        jsonLd={grafo({
+          lang: "es",
+          url: URL_POLITICA,
+          title: "Política de tratamiento de datos | Sabine Bistro & Lounge",
+          description: "Política de tratamiento de datos personales de Sabine Bistro & Lounge (Ley 1581 de 2012).",
+          migas: [["Política de datos", URL_POLITICA]],
+        })}
       />
       {/* Header */}
       <header className="border-b border-border">

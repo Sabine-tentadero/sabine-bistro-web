@@ -4,6 +4,8 @@ import { useEffect, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Star } from "lucide-react";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
+import { RUTA_HUB } from "@/data/menuCartas";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import LocationSection from "@/components/LocationSection";
@@ -12,7 +14,7 @@ import Footer from "@/components/Footer";
 import MenuNav from "@/components/MenuNav";
 import { trackReservationClick, type ReserveLocation } from "@/lib/gtm";
 import { usePrecomproUrl, refreshPrecomproHrefOnClick } from "@/lib/attribution";
-import { formatoPrecio, ofertas, RUTA_MENU } from "@/lib/carta";
+import { formatoPrecio, RUTA_MENU } from "@/lib/carta";
 import { AHUMADOS, CORTES, GOOGLE, RANGO, RESENAS, RUTA_CARNES, type PlatoCarnes } from "@/data/carnes";
 
 const SITE = "https://sabinebistro.com";
@@ -150,42 +152,22 @@ const Carnes = () => {
     </a>
   );
 
-  const seccionMenu = (name: string, platos: PlatoCarnes[]) => ({
-    "@type": "MenuSection",
-    name,
-    hasMenuItem: platos.map((p) => ({ "@type": "MenuItem", name: p.nombre[lang], description: p.desc[lang], ...ofertas(p.item) })),
+  const seccionMenu = (nombre: string, platos: PlatoCarnes[]) => ({
+    nombre,
+    platos: platos.map((p) => ({ nombre: p.nombre[lang], desc: p.desc[lang], item: p.item })),
   });
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Sabine Bistró & Lounge",
+  const jsonLd = grafo({
+    lang,
     url,
-    image: OG_IMAGE,
+    title: t.title,
     description: t.description,
-    servesCuisine: lang === "es" ? ["Steak house", "Carnes", "Ahumados", "Americana"] : ["Steakhouse", "Barbecue", "American"],
-    priceRange: "$$$",
-    telephone: "+57 318 353 4907",
-    acceptsReservations: true,
-    hasMenu: { "@type": "Menu", url: SITE + RUTA_MENU[lang], inLanguage: lang, hasMenuSection: [seccionMenu(t.cortesT, CORTES), seccionMenu(t.ahumadosT, AHUMADOS)] },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-      addressLocality: "Cartagena de Indias",
-      addressRegion: "Bolívar",
-      postalCode: "130001",
-      addressCountry: "CO",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "12:00",
-        closes: "23:00",
-      },
-    ],
-    sameAs: ["https://www.instagram.com/sabinebistro/", "https://www.facebook.com/sabinebistro/", "https://www.youtube.com/@SabineBistro"],
-  };
+    image: OG_IMAGE,
+    migas: [[lang === "es" ? "Menú" : "Menu", SITE + RUTA_HUB[lang]], [lang === "es" ? "Steak house" : "Steakhouse", url]],
+    tema: { "@type": "Thing", name: "Steakhouse", sameAs: "https://en.wikipedia.org/wiki/Steakhouse" },
+    faq: t.faq,
+    menu: { nombre: t.h1, secciones: [seccionMenu(t.cortesT, CORTES), seccionMenu(t.ahumadosT, AHUMADOS)] },
+  });
 
   const h2 = "font-display text-3xl md:text-4xl font-light text-foreground/95 leading-tight";
 

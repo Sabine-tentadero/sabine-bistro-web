@@ -30,11 +30,12 @@ const errores = [];
 for (const ruta of rutasPrerender) {
   const { html, head, lang } = render(ruta);
   let out = plantilla;
+  // Reemplazos con función: con texto directo, "$$$" (rango de precio) salía publicado como "$$".
   for (const re of quitar) out = out.replace(re, "");
   out = out
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
-    .replace("</head>", `    ${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root" data-ruta="${ruta}">${html}</div>`);
+    .replace("</head>", () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-ruta="${ruta}">${html}</div>`);
 
   const canonical = (out.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/) || out.match(/<link[^>]*href="([^"]+)"[^>]*rel="canonical"/) || [])[1];
   if (canonical !== SITE + ruta) errores.push(`${ruta}: canonical ${canonical} ≠ ${SITE + ruta}`);

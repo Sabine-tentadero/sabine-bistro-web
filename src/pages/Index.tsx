@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -44,67 +45,13 @@ const Index = () => {
     },
   }[lang];
 
-  const restaurant = {
-    "@type": "Restaurant",
-    "@id": "https://sabinebistro.com/#restaurant",
-    name: "Sabine Bistro & Lounge",
-    url: "https://sabinebistro.com/",
+  const jsonLd = grafo({
+    lang,
+    url: canonical,
+    ...seo,
     image: OG_IMAGE,
-    description: seo.description,
-    servesCuisine: ["American", "French", "Bistro", "Steakhouse"],
-    hasMenu: lang === "en" ? "https://sabinebistro.com/en/menu/full-menu" : "https://sabinebistro.com/menu/carta",
-    containedInPlace: {
-      "@type": "Place",
-      name: "Centro Comercial La Serrezuela",
-    },
-    potentialAction: {
-      "@type": "ReserveAction",
-      target: "https://sabine.precompro.com/",
-    },
-    priceRange: "$$$",
-    telephone: "+57 318 353 4907",
-    acceptsReservations: "https://sabine.precompro.com/",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-      addressLocality: "Cartagena de Indias",
-      addressRegion: "Bolívar",
-      postalCode: "130001",
-      addressCountry: "CO",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 10.423,
-      longitude: -75.551,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "12:00",
-        closes: "23:00",
-      },
-    ],
-    sameAs: [
-      "https://www.instagram.com/sabinebistro/",
-      "https://www.facebook.com/sabinebistro/",
-      "https://www.youtube.com/@SabineBistro",
-    ],
-  };
-
-  const faq = {
-    "@type": "FAQPage",
-    mainEntity: FAQ_KEYS.map((k) => ({
-      "@type": "Question",
-      name: t(`faq.q${k}`),
-      acceptedAnswer: { "@type": "Answer", text: t(`faq.a${k}`) },
-    })),
-  };
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [restaurant, faq],
-  };
+    faq: FAQ_KEYS.map((k) => [t(`faq.q${k}`), t(`faq.a${k}`)]),
+  });
 
   return (
     <>

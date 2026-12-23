@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import LocationSection from "@/components/LocationSection";
@@ -55,24 +56,16 @@ const MenuHub = () => {
   const url = SITE + RUTA_HUB[lang];
   const precomproUrl = usePrecomproUrl();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: t.title,
+  const jsonLd = grafo({
+    lang,
     url,
-    inLanguage: lang,
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: t.inicio, item: SITE + (lang === "es" ? "/" : "/en/") },
-        { "@type": "ListItem", position: 2, name: t.h1, item: url },
-      ],
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: CARTAS.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.nombre[lang], url: SITE + c.ruta[lang] })),
-    },
-  };
+    title: t.title,
+    description: t.description,
+    image: OG_IMAGE,
+    tipo: "CollectionPage",
+    migas: [[t.h1, url]],
+    lista: CARTAS.map((c) => [c.nombre[lang], SITE + c.ruta[lang]]),
+  });
 
   return (
     <>

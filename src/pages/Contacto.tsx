@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
@@ -29,44 +30,15 @@ const Contacto = () => {
     },
   }[lang];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    name: "Sabine Bistro & Lounge",
-    url: "https://sabinebistro.com/contacto",
+  const url = "https://sabinebistro.com/contacto";
+  const jsonLd = grafo({
+    lang,
+    url,
+    ...seo,
     image: OG_IMAGE,
-    description: seo.description,
-    servesCuisine: ["American", "French", "Bistro"],
-    priceRange: "$$$",
-    telephone: "+57 318 353 4907",
-    acceptsReservations: WHATSAPP_CONTACTO,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 11 #39-21, C.C. La Serrezuela, Pisos 2 y 3",
-      addressLocality: "Cartagena de Indias",
-      addressRegion: "Bolívar",
-      postalCode: "130001",
-      addressCountry: "CO",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 10.423,
-      longitude: -75.551,
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "12:00",
-        closes: "23:00",
-      },
-    ],
-    sameAs: [
-      "https://www.instagram.com/sabinebistro/",
-      "https://www.facebook.com/sabinebistro/",
-      "https://www.youtube.com/@SabineBistro",
-    ],
-  };
+    tipo: "ContactPage",
+    migas: [[lang === "es" ? "Contacto" : "Contact", url]],
+  });
 
   return (
     <>

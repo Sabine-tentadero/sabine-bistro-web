@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
+import { grafo } from "@/lib/schema";
+import { CARTAS, RUTA_HUB } from "@/data/menuCartas";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -85,25 +87,26 @@ const Menu = () => {
   const precomproUrl = usePrecomproUrl();
   const url = SITE + RUTA_MENU[rutaLang];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Menu",
-    name: t.title,
+  const jsonLd = grafo({
+    lang: rutaLang,
     url,
-    inLanguage: rutaLang,
-    hasMenuSection: carta.cartas.flatMap((p) =>
-      p.secciones.map((s) => ({
-        "@type": "MenuSection",
-        name: carta.cartas.length > 1 ? `${p.titulo} · ${s.titulo}` : s.titulo,
-        hasMenuItem: s.items.map((i) => ({
-          "@type": "MenuItem",
-          name: i.nombre,
-          ...(i.descripcion ? { description: i.descripcion } : {}),
-          ...ofertas(i),
+    title: t.title,
+    description: t.description,
+    image: OG_IMAGE,
+    migas: [
+      [rutaLang === "es" ? "Menú" : "Menu", SITE + RUTA_HUB[rutaLang]],
+      [CARTAS.find((c) => c.ruta[rutaLang] === RUTA_MENU[rutaLang])!.nombre[rutaLang], url],
+    ],
+    menu: {
+      nombre: t.title,
+      secciones: carta.cartas.flatMap((p) =>
+        p.secciones.map((s) => ({
+          nombre: carta.cartas.length > 1 ? `${p.titulo} · ${s.titulo}` : s.titulo,
+          platos: s.items.map((i) => ({ nombre: i.nombre, desc: i.descripcion, item: i })),
         })),
-      })),
-    ),
-  };
+      ),
+    },
+  });
 
   return (
     <>
