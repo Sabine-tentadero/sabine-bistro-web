@@ -27,8 +27,8 @@ export const CARTAS: CartaMenu[] = [
     ruta: RUTA_MENU,
     nombre: { es: "Carta completa", en: "Full menu" },
     desc: {
-      es: "Entradas, ensaladas, pides de masa madre, hamburguesas, principales y postres, con precios.",
-      en: "Starters, salads, sourdough pides, burgers, mains and desserts, with prices.",
+      es: "Entradas, principales, mariscos, pides de masa madre, postres, cocteles y vinos, con precios.",
+      en: "Starters, mains, seafood, sourdough pides, desserts, cocktails and wines, with prices.",
     },
     foto: "/hero-pagina-menu-sabine.webp",
     alt: {
@@ -55,8 +55,8 @@ export const CARTAS: CartaMenu[] = [
     ruta: RUTA_MARISCOS,
     nombre: { es: "Mariscos", en: "Seafood" },
     desc: {
-      es: "Sea food: langostinos jumbo, langosta de temporada, salmón y pesca del día.",
-      en: "Jumbo prawns, seasonal lobster, salmon and catch of the day.",
+      es: "Sea food: langostinos, pulpo, mejillones, langosta de temporada y pesca del día.",
+      en: "Prawns, octopus, mussels, seasonal lobster and catch of the day.",
     },
     foto: "/mariscos/langostinos-a-la-parrilla-sabine-cartagena-600.webp",
     alt: {
@@ -69,8 +69,8 @@ export const CARTAS: CartaMenu[] = [
     ruta: RUTA_HAMBURGUESAS,
     nombre: { es: "Hamburguesas", en: "Burgers" },
     desc: {
-      es: "Hamburguesas 100 % Angus de 190 g y sándwiches de picanha y costilla ahumada.",
-      en: "190 g (7 oz) 100% Angus burgers, plus picanha and smoked rib sandwiches.",
+      es: "Hamburguesas de carne Angus y sándwiches de picanha y costilla ahumada.",
+      en: "Angus beef burgers, plus picanha and smoked rib sandwiches.",
     },
     foto: "/hamburguesas/hamburguesa-angus-sabine-cartagena-600.webp",
     alt: {

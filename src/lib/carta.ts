@@ -1,4 +1,4 @@
-// Carta de Sabine en HTML (fuente: el menú en PDF). Español en carta-sabine.json (precios incluidos);
+// Carta de Sabine en HTML (fuente: la carta digital del cliente, con _scripts/carta_sabine_desde_lovable.cjs). Español en carta-sabine.json (precios incluidos);
 // inglés en carta-sabine.en.json: solo textos, en el mismo orden, montados encima del español.
 import carta from "@/data/carta-sabine.json";
 import cartaEn from "@/data/carta-sabine.en.json";

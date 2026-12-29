@@ -53,16 +53,6 @@ export const PLATOS: Plato[] = [
     },
   },
   {
-    carta: "mariscos",
-    src: "/mariscos/fettuccine-de-langostinos-sabine.webp",
-    chica: "/mariscos/fettuccine-de-langostinos-sabine-600.webp",
-    nombre: { es: "Fettuccine de langostinos", en: "Prawn fettuccine" },
-    alt: {
-      es: "Fettuccine cremoso de langostinos en Sabine",
-      en: "Creamy prawn fettuccine at Sabine",
-    },
-  },
-  {
     carta: "carnes",
     src: "/carnes/picanha-angus-sabine-cartagena.webp",
     chica: "/carnes/picanha-angus-sabine-cartagena-600.webp",

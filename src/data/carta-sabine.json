@@ -1,6 +1,8 @@
 {
   "slug": "sabine",
-  "fuentes": ["Menú Sabine Español.pdf"],
+  "fuentes": [
+    "https://sabinemenu.lovable.app/ (carta digital del cliente, leída el 2026-12-29)"
+  ],
   "cartas": [
     {
       "id": "carta",
@@ -10,141 +12,253 @@
           "titulo": "Entradas",
           "nota": null,
           "items": [
-            { "nombre": "Tabla de pan de masa madre", "descripcion": "Al horno de leña, tapenade, tomáquet, mantequilla de tomillo y ajo rostizado.", "precio": 28800, "precios": null, "etiquetas": [] },
-            { "nombre": "Tostada de burrata", "descripcion": "Mix de setas, rúgula, balsámico, vinagreta, sobre pan de masa madre al horno de leña.", "precio": 54800, "precios": null, "etiquetas": [] },
-            { "nombre": "Montado Sabine", "descripcion": "Sobre baguette, con salsa de queso azul, rúgula, pera confitada y marañones tostados. *Adición de Bresaola o Salmón curado x $18.000*", "precio": 49800, "precios": null, "etiquetas": [] },
-            { "nombre": "Champiñones fondue", "descripcion": "Salteados en aceite de oliva,ajo y almendras con salsa de queso gruyere y vino blanco.", "precio": 39800, "precios": null, "etiquetas": [] },
-            { "nombre": "Provoleta", "descripcion": "Provolone al sartén de hierro, tostadas de masa madre, chimichurri y dulce de uchuvas.", "precio": 39800, "precios": null, "etiquetas": [] },
-            { "nombre": "Cóctel de langostinos", "descripcion": "Langostinos U10, salsa de tomate de la casa, aioli de horseradish, alcaparras fritas y limon.", "precio": 74800, "precios": null, "etiquetas": [] },
-            { "nombre": "Tartar de atún", "descripcion": "Atún maguro fresco, marinado en aceite de sésamo, worcestershire, vinagre de arroz y horseradish.", "precio": 60400, "precios": null, "etiquetas": [] },
-            { "nombre": "Tiradito de res", "descripcion": "Carpaccio Angus, cebolla crocante, rúgula, aioli trufado y lonjas de parmesano.", "precio": 57800, "precios": null, "etiquetas": [] },
-            { "nombre": "Tacos de panceta (3 unidades)", "descripcion": "Ahumada y caramelizada con miel picante y especias, cilantro, rábano encurtido y salsa verde.", "precio": 48800, "precios": null, "etiquetas": [] },
-            { "nombre": "Panceta acevichada", "descripcion": "Ahumada por 5 horas con leña seleccionada, acevichada y servida con tostadas de maíz y guacamole.", "precio": 58600, "precios": null, "etiquetas": [] },
-            { "nombre": "Dip de espinaca & alcachofa", "descripcion": "Servido con salsa de tomate y jalapeño, sour cream y tostadas de maíz.", "precio": 38800, "precios": null, "etiquetas": [] },
-            { "nombre": "Sopa de cebolla francesa", "descripcion": "Cebolla ocañera caramelizada, tostada de baguette horneado, quesos mozzarella, gruyere, gouda ahumado, puerro crocante y jerez.", "precio": 29800, "precios": null, "etiquetas": [] },
-            { "nombre": "Sopa del día", "descripcion": "Con tostada de pan de masa madre.", "precio": 23800, "precios": null, "etiquetas": [] },
-            { "nombre": "Coliflor al horno de leña", "descripcion": "Rostizado y bañado en salsa cremosa de Dijon, cebollín, aromatizado con aceite de trufa.", "precio": 42400, "precios": null, "etiquetas": [] },
-            { "nombre": "Chips de berenjena", "descripcion": "Con miel de dátiles y tzatziki.", "precio": 20400, "precios": null, "etiquetas": [] },
-            { "nombre": "Alitas de pollo", "descripcion": "Ahumadas y crocantes, acompañadas de BBQ o miel picante de la casa, zanahoria, apio y salsa de queso azul.", "precio": null, "precios": [{ "etiqueta": "5 u", "precio": 36400 }, { "etiqueta": "10 u", "precio": 42800 }], "etiquetas": [] }
+            {"nombre":"Tabla de pan de masa madre","descripcion":"Selección de pan artesanal horneado en leña, acompañado de salsa de tomate fresco, mantequilla infusionada con tomillo y ajo rostizado.","precio":32400,"precios":null,"etiquetas":[]},
+            {"nombre":"Tostada de burrata","descripcion":"Cremosa burrata sobre pan de masa madre con rúgula fresca, reducción balsámica y vinagreta.","precio":60000,"precios":null,"etiquetas":[]},
+            {"nombre":"Montado Sabine","descripcion":"Baguette artesanal con salsa de queso azul, rúgula y crocante de tostadas. Adición de bresaola o salmón curado: $20.000.","precio":60000,"precios":null,"etiquetas":[]},
+            {"nombre":"Champiñones fondue","descripcion":"Champiñones salteados en una mezcla cremosa de quesos con aceite de oliva, almendras y un toque de vino blanco.","precio":48500,"precios":null,"etiquetas":[]},
+            {"nombre":"Provoleta","descripcion":"Queso provolone fundido, servido con tostadas, dulce de uchuvas y chimichurri.","precio":48500,"precios":null,"etiquetas":[]},
+            {"nombre":"Tiradito de res","descripcion":"Finas láminas de res con rúgula, parmesano, cebolla crocante y alioli trufado.","precio":72000,"precios":null,"etiquetas":[]},
+            {"nombre":"Panceta acevichada","descripcion":"Panceta ahumada con notas cítricas, servida con tostadas de maíz y guacamole.","precio":72000,"precios":null,"etiquetas":[]},
+            {"nombre":"Tacos de panceta","descripcion":"Panceta glaseada con miel picante, acompañada de cilantro, rábano y salsa verde.","precio":59000,"precios":null,"etiquetas":[]},
+            {"nombre":"Dip de espinaca y alcachofa","descripcion":"Mezcla cremosa y caliente de quesos con espinaca y alcachofa, acompañada de salsa de tomate y jalapeño y tostadas de maíz.","precio":46000,"precios":null,"etiquetas":[]},
+            {"nombre":"Sopa de cebolla francesa","descripcion":"Clásica sopa gratinada con queso mozzarella y gruyère sobre pan tostado.","precio":35000,"precios":null,"etiquetas":[]},
+            {"nombre":"Sopa del día","descripcion":"Preparación fresca del día, acompañada de tostada artesanal.","precio":29000,"precios":null,"etiquetas":[]},
+            {"nombre":"Coliflor al horno de leña","descripcion":"Coliflor al horno de leña con salsa cremosa de yogur griego y limón caramelizado.","precio":48500,"precios":null,"etiquetas":[]},
+            {"nombre":"Chips de berenjena","descripcion":"Crujientes láminas de berenjena con miel de dátiles y salsa tzatziki.","precio":25200,"precios":null,"etiquetas":[]},
+            {"nombre":"Alitas de pollo","descripcion":"Alitas jugosas en salsa BBQ o miel picante, con vegetales frescos y salsa de queso azul.","precio":null,"precios":[{"etiqueta":"5 un","precio":42900},{"etiqueta":"10 un","precio":53700}],"etiquetas":[]}
           ]
         },
         {
           "titulo": "Ensaladas",
           "nota": null,
           "items": [
-            { "nombre": "Queso azul", "descripcion": "Mix de lechugas, queso azul, pera confitada, arándanos deshidratados, nueces caramelizadas, vinagreta de miel y Dijon.", "precio": 42800, "precios": null, "etiquetas": [] },
-            { "nombre": "Langostinos parrillados", "descripcion": "Mix de lechugas, langostinos parrillados con pesto, cebolla encurtida, aguacate, cebollín,tomate, garbanzos y habas con vinagreta cítrica.", "precio": 65400, "precios": null, "etiquetas": [] },
-            { "nombre": "Patilla, rugula y feta", "descripcion": "Patilla, miel, tajín, rugula, y queso feta con vinagreta de sésamo.", "precio": 39800, "precios": null, "etiquetas": [] },
-            { "nombre": "César clásica", "descripcion": "Lechuga crespa, parmesano reggiano croutons de sourdough y aderezo cesar (sin anchoas).", "precio": 40800, "precios": null, "etiquetas": [] },
-            { "nombre": "Adiciones", "descripcion": "Pollo al Grill, Salmón Ahumado, Panceta Ahumada, RoastBeef.", "precio": 15000, "precios": null, "etiquetas": [] }
+            {"nombre":"Ensalada de queso azul","descripcion":"Mezcla de lechugas con queso azul, nueces caramelizadas, arándanos y vinagreta de miel.","precio":50500,"precios":null,"etiquetas":[]},
+            {"nombre":"Ensalada de langostinos","descripcion":"Langostinos a la parrilla con lechugas frescas, aguacate, tomate y vinagreta cítrica.","precio":75300,"precios":null,"etiquetas":[]},
+            {"nombre":"Ensalada de patilla, rúgula y queso feta","descripcion":"Refrescante combinación de sandía, rúgula y queso feta con vinagreta ligera.","precio":48100,"precios":null,"etiquetas":[]},
+            {"nombre":"Ensalada César clásica","descripcion":"Lechuga crocante, parmesano y crutones con aderezo César tradicional.","precio":48300,"precios":null,"etiquetas":[]},
+            {"nombre":"Adiciones","descripcion":"Pollo al grill, panceta ahumada, salmón ahumado, roast beef. Precio de cada una.","precio":19000,"precios":null,"etiquetas":[]}
           ]
         },
         {
-          "titulo": "Pides de masa madre",
-          "nota": "Pizzeta al horno de leña",
+          "titulo": "Hamburguesas y sándwiches",
+          "nota": null,
           "items": [
-            { "nombre": "Caprese", "descripcion": "Tomate rostizado, rúgula, bocconcini, nueces caramelizadas, pesto a base de albahaca y piñones.", "precio": 40800, "precios": null, "etiquetas": [] },
-            { "nombre": "Tartufo", "descripcion": "Setas, ricotta, rúgula, lonjas de granna padano y aceite de trufa.", "precio": 64400, "precios": null, "etiquetas": [] },
-            { "nombre": "Tomates secos al sol & queso de cabra", "descripcion": "Huevo de codorniz, tocino ahumado, tomates deshidratados al sol, mozzarella y queso de cabra.", "precio": 45600, "precios": null, "etiquetas": [] },
-            { "nombre": "Ahumada & picante", "descripcion": "Mozzarella, gouda ahumado, salami picante; salsa napolitana preparada con tomates en leña y lonjas de parmesano reggiano.", "precio": 50800, "precios": null, "etiquetas": [] },
-            { "nombre": "Brie, higos y almendras", "descripcion": "Queso brie, mermelada de higos, brotes y láminas de almendras.", "precio": 58400, "precios": null, "etiquetas": [] }
-          ]
-        },
-        {
-          "titulo": "Hamburguesas & sándwiches",
-          "nota": "Adición de Papas a la Francesa x $12.000",
-          "items": [
-            { "nombre": "Cheeseburger 190 gr", "descripcion": "100% Angus, queso cheddar, tocineta crispyy pepinillos.", "precio": null, "precios": [{ "etiqueta": "Sin papas", "precio": 38800 }, { "etiqueta": "Con papas", "precio": 44800 }], "etiquetas": [] },
-            { "nombre": "Blue-cheeseburger 190 gr", "descripcion": "100% Angus; salsa de queso azul, aioli de pesto, cebolla crujiente y lechuga.", "precio": null, "precios": [{ "etiqueta": "Sin papas", "precio": 44800 }, { "etiqueta": "Con papas", "precio": 54800 }], "etiquetas": [] },
-            { "nombre": "Mojo burger 190 gr", "descripcion": "100% Angus; aguacate en rodajas, queso manchego, cebolla a la parrilla, mojo cubano y aioli de tequila y limón.", "precio": null, "precios": [{ "etiqueta": "Sin papas", "precio": 44800 }, { "etiqueta": "Con papas", "precio": 54800 }], "etiquetas": [] },
-            { "nombre": "Veggie burger", "descripcion": "A base de garbanzo y setas, cebolla encurtida,queso feta, pesto cremoso, tomate y rúgula.", "precio": null, "precios": [{ "etiqueta": "Sin papas", "precio": 36400 }, { "etiqueta": "Con papas", "precio": 40400 }], "etiquetas": [] },
-            { "nombre": "Sandwich de picanha", "descripcion": "Angus certificado. En focaccia, mozzarella,gouda ahumado, cebolla braseada, aioli de ajo rostizado y chimichurri.", "precio": null, "precios": [{ "etiqueta": "Regular", "precio": 50400 }, { "etiqueta": "XL", "precio": 65800 }], "etiquetas": [] },
-            { "nombre": "Sandwich de costilla", "descripcion": "Baguette, costilla St. Louis ahumada y deshuesada, salsa BBQ, repollo braseado, aioli de chimichurri y ajo rostizado.", "precio": null, "precios": [{ "etiqueta": "Regular", "precio": 46400 }, { "etiqueta": "XL", "precio": 60800 }], "etiquetas": [] },
-            { "nombre": "French dip au jus", "descripcion": "Roast beef de colita de cuadril Angus, baguette francés hecho en casa, aioli de horseradish y au jus.", "precio": 52800, "precios": null, "etiquetas": [] },
-            { "nombre": "Sandwich de pollo apanado", "descripcion": "Buttermilk crispy filete de pollo, alioli de sriracha y limón, puerro crocante, pesto cremoso y rúgula.", "precio": 42600, "precios": null, "etiquetas": [] },
-            { "nombre": "Jumbo shrimp roll", "descripcion": "Langostinos en mantequilla de ajo y aioli de horseradish, pan brioche horneado a diario.", "precio": 66800, "precios": null, "etiquetas": [] }
+            {"nombre":"Cheeseburger","descripcion":"Carne Angus, queso cheddar, tocineta crujiente y pepinillos.","precio":null,"precios":[{"etiqueta":"Sin papas","precio":45792},{"etiqueta":"Con papas","precio":52200}],"etiquetas":[]},
+            {"nombre":"Blue cheeseburger","descripcion":"Hamburguesa Angus con queso azul, pesto y alioli.","precio":null,"precios":[{"etiqueta":"Sin papas","precio":48384},{"etiqueta":"Con papas","precio":59100}],"etiquetas":[]},
+            {"nombre":"Mojo burger","descripcion":"Carne Angus con aguacate, queso y salsa mojo estilo cubano.","precio":null,"precios":[{"etiqueta":"Sin papas","precio":52200},{"etiqueta":"Con papas","precio":64500}],"etiquetas":[]},
+            {"nombre":"Veggie burger","descripcion":"Hamburguesa vegetal con garbanzos, setas, pesto y queso feta.","precio":null,"precios":[{"etiqueta":"Sin papas","precio":45700},{"etiqueta":"Con papas","precio":47900}],"etiquetas":[]},
+            {"nombre":"Sándwich de picanha","descripcion":"Angus certificado en focaccia, mozzarella, gouda ahumado, cebolla braseada, alioli de ajo rostizado y chimichurri.","precio":null,"precios":[{"etiqueta":"Regular","precio":60900},{"etiqueta":"XL","precio":80700}],"etiquetas":[]},
+            {"nombre":"Sándwich de costilla","descripcion":"Baguette con costilla St. Louis ahumada y deshuesada, salsa BBQ, repollo braseado, alioli de chimichurri y ajo rostizado.","precio":null,"precios":[{"etiqueta":"Regular","precio":53800},{"etiqueta":"XL","precio":71700}],"etiquetas":[]},
+            {"nombre":"French dip au jus","descripcion":"Roast beef de colita de cuadril Angus, baguette francesa hecha en casa, alioli de horseradish y au jus.","precio":60900,"precios":null,"etiquetas":[]},
+            {"nombre":"Sándwich de pollo apanado","descripcion":"Buttermilk crispy fillet de pollo, alioli de sriracha y limón, puerro crocante, pesto cremoso y rúgula.","precio":50500,"precios":null,"etiquetas":[]},
+            {"nombre":"Jumbo shrimp roll","descripcion":"Langostinos en mantequilla de ajo y alioli de horseradish, en pan brioche horneado a diario.","precio":75300,"precios":null,"etiquetas":[]}
           ]
         },
         {
           "titulo": "Principales",
+          "nota": "Escoge tu salsa: chimichurri, vino y balsámico, pimienta o bearnesa",
+          "items": [
+            {"nombre":"Steak frites","descripcion":"Corte de res Angus a la parrilla, servido con papas a la francesa y salsa de la casa.","precio":89800,"precios":null,"etiquetas":[]},
+            {"nombre":"Picanha","descripcion":"Jugoso corte Angus con capa de grasa característica, terminado con mantequilla y acompañado a elección.","precio":129300,"precios":null,"etiquetas":[]},
+            {"nombre":"Lomo","descripcion":"Corte premium de res Angus, tierno y magro, sellado al punto y finalizado con mantequilla.","precio":89500,"precios":null,"etiquetas":[]},
+            {"nombre":"NY steak","descripcion":"New York strip Angus, intenso en sabor, preparado a la parrilla o sartén con mantequilla aromatizada.","precio":175800,"precios":null,"etiquetas":[]},
+            {"nombre":"Rib eye","descripcion":"Corte marmoleado de alta jugosidad, cocinado a la parrilla y terminado con mantequilla de hierbas.","precio":203400,"precios":null,"etiquetas":[]},
+            {"nombre":"Panceta","descripcion":"Ahumada por 5 horas con leña seleccionada, sobre hummus y cebolla encurtida.","precio":67800,"precios":null,"etiquetas":[]},
+            {"nombre":"T-bone de cerdo","descripcion":"USA Prime certificado, a la parrilla o finalizado en sartén, con mantequilla avellanada de ajo rostizado y tomillo, acompañado de papas aplastadas al romero.","precio":80600,"precios":null,"etiquetas":[]},
+            {"nombre":"Pollo rotisserie","descripcion":"Medio pollo ahumado durante 8 horas con leña seleccionada, rub de hierbas y café, salsa de yogur griego y BBQ de la casa, acompañado de una porción pequeña de coleslaw.","precio":76400,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Mariscos y pescados",
           "nota": null,
           "items": [
-            { "nombre": "Filete de salmón al sartén", "descripcion": "Sobre papas aplastadas finalizadas en mantequilla de ajo y romero, espinaca salteada sobre aioli de limón.", "precio": 84600, "precios": null, "etiquetas": [] },
-            { "nombre": "Pesca del día", "descripcion": "En salsa meuniere, alcaparras fritas, brócoli con limón y parmesano.", "precio": 79800, "precios": null, "etiquetas": [] },
-            { "nombre": "Langostinos al sarten U12 x 5", "descripcion": "Al sartén con mantequilla, vino blanco y azafrán. Acompañados de tostadas de masa madre y ai oli de ajo rostizado.", "precio": 85600, "precios": null, "etiquetas": [] },
-            { "nombre": "Langostinos a la parilla U12 x 5", "descripcion": "A la brasa con miel picante de limón.Acompañados de tostadas de masa madre y ai oli de ajo rostizado.", "precio": 84800, "precios": null, "etiquetas": [] },
-            { "nombre": "Fettuccine cremoso de langostinos", "descripcion": "A base de ajo, tomillo, mantequilla, relladura de limón y horseradish", "precio": 74800, "precios": null, "etiquetas": [] },
-            { "nombre": "Panceta", "descripcion": "Ahumada por 5 horas con leña seleccionada, sobre hummus y cebolla encurtida.", "precio": 58800, "precios": null, "etiquetas": [] },
-            { "nombre": "T bone de cerdo 400 gr", "descripcion": "USA PRIME certificado. A la parrilla, o finalizado en sartén (pan-seared) con mantequilla avellanada de ajo rostizado y tomillo. *Acompañado de papas aplastadas al romero*", "precio": 68800, "precios": null, "etiquetas": [] },
-            { "nombre": "Pollo rotisserie", "descripcion": "Medio pollo, ahumado por 8 horas con leña seleccionada, rub de hierbas y cafe, salsa de yogurt griego y BBQ de la casa. *Acompañado de Coleslaw Pequeño*", "precio": 70400, "precios": null, "etiquetas": [] },
-            { "nombre": "Steak frites 300 gr", "descripcion": "Colita de cuadril. angus certified papas a la francesa y ai oli de horseradish.", "precio": 85800, "precios": null, "etiquetas": [] },
-            { "nombre": "Picanha 300 gr", "descripcion": "Angus certificado. Finalizado en sartén (pan-seared) con mantequilla avellanada de ajo rostizado y tomillo. *Escoge entre ensalada verde y habichuelas en mantequilla*", "precio": 115400, "precios": null, "etiquetas": [] },
-            { "nombre": "Lomo 300 gr", "descripcion": "Angus certificado. Finalizado en sartén (pan-seared) con mantequilla avellanada de ajo rostizado y tomillo. *Escoge entre ensalada verde y habichuelas en mantequilla*", "precio": 75800, "precios": null, "etiquetas": [] },
-            { "nombre": "NY steak 350 gr", "descripcion": "Angus certificado. A la parrilla, o finalizado en sartén (pan-seared) con mantequilla avellanada de ajo rostizado y tomillo. *Escoge entre ensalada verde y habichuelas en mantequilla*", "precio": 155400, "precios": null, "etiquetas": [] },
-            { "nombre": "Rib eye 400 g", "descripcion": "Angus certificado. A la parrilla, o finalizado en sartén (pan-seared) con mantequilla avellanada de ajo rostizado y tomillo. *Escoge entre ensalada verde y habichuelas en mantequilla*", "precio": 179400, "precios": null, "etiquetas": [] }
+            {"nombre":"Mejillones","descripcion":"Al estilo belga con papas fritas.","precio":74900,"precios":null,"etiquetas":[]},
+            {"nombre":"Pulpo a la parrilla","descripcion":"Pulpo asado, papas confitadas, alioli y chalaca fresca.","precio":85500,"precios":null,"etiquetas":[]},
+            {"nombre":"Crudo de pargo","descripcion":"Pesca fresca, aguacate, naranja criolla y quinua crocante.","precio":67900,"precios":null,"etiquetas":[]},
+            {"nombre":"Filete de pescado","descripcion":"Corvina al sartén, salsa bearnesa y puré de papa.","precio":85000,"precios":null,"etiquetas":[]},
+            {"nombre":"Pesca entera","descripcion":"Pesca del día, salsa de alcaparras, mix de hierbas e hinojo fresco.","precio":169000,"precios":null,"etiquetas":[]},
+            {"nombre":"Cóctel de langostinos","descripcion":"Cóctel tipo americano, acompañado de salsa fresca de tomate, limón y alcaparras fritas.","precio":86000,"precios":null,"etiquetas":[]},
+            {"nombre":"Tartar de atún","descripcion":"Atún fresco marinado en aceite de sésamo, salsa inglesa y vinagre de arroz.","precio":72000,"precios":null,"etiquetas":[]},
+            {"nombre":"Filete de salmón al sartén","descripcion":"Filete de salmón a la sartén sobre papas aplastadas con mantequilla de ajo y romero, espinaca salteada y alioli de limón.","precio":96800,"precios":null,"etiquetas":[]},
+            {"nombre":"Pesca del día","descripcion":"Filete de corvina en salsa meunière, alcaparras fritas, brócoli con limón y parmesano.","precio":91300,"precios":null,"etiquetas":[]},
+            {"nombre":"Langostinos al sartén o a la brasa","descripcion":"Al sartén: en mantequilla, vino blanco y azafrán. A la brasa: con miel picante de oliva. Acompañados de tostadas de masa madre y alioli de ajo.","precio":null,"precios":[{"etiqueta":"Al sartén","precio":99700},{"etiqueta":"A la brasa","precio":89800}],"etiquetas":[]},
+            {"nombre":"Langostinos a la parrilla","descripcion":"A base de ajo, tomillo, mantequilla, ralladura de limón y horseradish.","precio":96800,"precios":null,"etiquetas":[]},
+            {"nombre":"Langosta a la parrilla (900 g)","descripcion":"De temporada y según disponibilidad. Finalizada en mantequilla con perejil y limón. Precio del mercado.","precio":null,"precios":null,"etiquetas":[]}
           ]
         },
         {
           "titulo": "Grill & smoked specials",
           "nota": null,
           "items": [
-            { "nombre": "Langosta a la parrilla 900 gr", "descripcion": "(De temporada y según disponibilidad - MP) Finalizada en mantequilla con perejil y limón.", "precio": null, "precios": null, "etiquetas": [] },
-            { "nombre": "Costilla de res Angus americana 600 gr", "descripcion": "Angus certificado. Ahumada por 8 horas con leña seleccionada y glaseada con salsa NY mumbo.", "precio": 230400, "precios": null, "etiquetas": [] },
-            { "nombre": "Brisket platter", "descripcion": "Pecho de angus certificado. Ahumado 10 horas, coleslaw, maíz cremoso, papas a la francesa y brioche.", "precio": null, "precios": [{ "etiqueta": "300 gr", "precio": 110800 }, { "etiqueta": "180 gr", "precio": 79400 }], "etiquetas": [] },
-            { "nombre": "Costilla St. Luis", "descripcion": "Ahumadas por 5 horas con leña seleccionada, BBQ de la casa y Coleslaw.", "precio": null, "precios": [{ "etiqueta": "500 gr", "precio": 80400 }, { "etiqueta": "250 gr", "precio": 66400 }], "etiquetas": [] },
-            { "nombre": "Costilla baby back 500 gr", "descripcion": "USA PRIME certificado. Ahumadas por 5 horas con leña seleccionada, BBQ de la casa y Coleslaw.", "precio": 90400, "precios": null, "etiquetas": [] }
+            {"nombre":"Costilla de res Angus (600 g)","descripcion":"Angus certificado. Ahumada por 8 horas con leña seleccionada y glaseada con salsa NY mumbo.","precio":280600,"precios":null,"etiquetas":[]},
+            {"nombre":"Brisket platter","descripcion":"Pecho de Angus certificado. Ahumado durante 10 horas, coleslaw, maíz cremoso, papas a la francesa y brioche.","precio":null,"precios":[{"etiqueta":"180 g","precio":93400},{"etiqueta":"300 g","precio":126400}],"etiquetas":[]},
+            {"nombre":"Costilla St. Louis","descripcion":"Ahumadas por 5 horas con leña seleccionada, BBQ de la casa y coleslaw.","precio":null,"precios":[{"etiqueta":"250 g","precio":78400},{"etiqueta":"500 g","precio":95400}],"etiquetas":[]},
+            {"nombre":"Costilla baby back (500 g)","descripcion":"USA PRIME certificado. Ahumadas por 5 horas con leña seleccionada, BBQ de la casa y coleslaw.","precio":107800,"precios":null,"etiquetas":[]}
           ]
         },
         {
-          "titulo": "Escoge tu salsa",
-          "nota": null,
+          "titulo": "Pides de masa madre",
+          "nota": "Pizzeta al horno de leña",
           "items": [
-            { "nombre": "Chimichurri", "descripcion": null, "precio": null, "precios": null, "etiquetas": [] },
-            { "nombre": "Vino y balsámico", "descripcion": null, "precio": null, "precios": null, "etiquetas": [] },
-            { "nombre": "Pimienta", "descripcion": null, "precio": null, "precios": null, "etiquetas": [] },
-            { "nombre": "Bernesa", "descripcion": null, "precio": null, "precios": null, "etiquetas": [] }
+            {"nombre":"Caprese","descripcion":"Tomate rostizado, rúgula, bocconcini, nueces caramelizadas y pesto a base de albahaca y piñones.","precio":48400,"precios":null,"etiquetas":[]},
+            {"nombre":"Tomates secos al sol y queso de cabra","descripcion":"Huevo de codorniz, tocino ahumado, tomates deshidratados al sol, mozzarella y queso de cabra.","precio":53800,"precios":null,"etiquetas":[]},
+            {"nombre":"Brie, higos y almendras","descripcion":"Queso brie, mermelada de higos, brotes y láminas de almendras.","precio":67400,"precios":null,"etiquetas":[]},
+            {"nombre":"Ahumada y picante","descripcion":"Mozzarella, gouda ahumado, salami picante y salsa napolitana preparada con tomates asados en horno de leña y lonjas de parmesano.","precio":59400,"precios":null,"etiquetas":[]},
+            {"nombre":"Tartufo","descripcion":"Setas, ricotta, rúgula, lonjas de grana padano y aceite de trufa.","precio":67400,"precios":null,"etiquetas":[]}
           ]
         },
         {
           "titulo": "Acompañantes",
           "nota": null,
           "items": [
-            { "nombre": "Brócoli al horno con limón y parmesano", "descripcion": null, "precio": 29500, "precios": null, "etiquetas": [] },
-            { "nombre": "Espárragos a la parrilla con queso pecorino", "descripcion": null, "precio": 39500, "precios": null, "etiquetas": [] },
-            { "nombre": "Papas a la francesa", "descripcion": null, "precio": 25500, "precios": null, "etiquetas": [] },
-            { "nombre": "Papas a la francesa con salsa cheddar, sour cream, tocineta crispy y cebollín", "descripcion": null, "precio": 29500, "precios": null, "etiquetas": [] },
-            { "nombre": "Papas a la francesa trufadas", "descripcion": null, "precio": 39500, "precios": null, "etiquetas": [] },
-            { "nombre": "Papas aplastadas con espinaca, parmesano y aioli de limón", "descripcion": null, "precio": 39900, "precios": null, "etiquetas": [] },
-            { "nombre": "Puré de papa gratinado", "descripcion": null, "precio": 29800, "precios": null, "etiquetas": [] },
-            { "nombre": "French Mac & Cheese", "descripcion": "(créme fraiche,gruyere, breadcrumbs.)", "precio": 33000, "precios": null, "etiquetas": [] },
-            { "nombre": "Ensalada verde de lechuga, cebolla encurtida, aguacate, semillas de calabaza y aderezo Dijon", "descripcion": null, "precio": 25000, "precios": null, "etiquetas": [] },
-            { "nombre": "Coleslaw", "descripcion": null, "precio": 28000, "precios": null, "etiquetas": [] },
-            { "nombre": "Maíz dulce a la crema", "descripcion": null, "precio": 38000, "precios": null, "etiquetas": [] },
-            { "nombre": "Fettuccine cremoso", "descripcion": null, "precio": 39500, "precios": null, "etiquetas": [] }
+            {"nombre":"Brócoli al horno con limón y parmesano","descripcion":null,"precio":31800,"precios":null,"etiquetas":[]},
+            {"nombre":"Espárragos a la parrilla con queso pecorino","descripcion":null,"precio":42800,"precios":null,"etiquetas":[]},
+            {"nombre":"Papas a la francesa","descripcion":null,"precio":27600,"precios":null,"etiquetas":[]},
+            {"nombre":"Papas a la francesa con salsa cheddar, sour cream, tocineta crispy y cebollín","descripcion":null,"precio":31800,"precios":null,"etiquetas":[]},
+            {"nombre":"Papas a la francesa trufadas","descripcion":null,"precio":42800,"precios":null,"etiquetas":[]},
+            {"nombre":"Papas aplastadas con espinaca, parmesano y alioli de limón","descripcion":null,"precio":43400,"precios":null,"etiquetas":[]},
+            {"nombre":"Puré de papa gratinado","descripcion":null,"precio":32200,"precios":null,"etiquetas":[]},
+            {"nombre":"French mac & cheese (crème fraîche, gruyère, breadcrumbs)","descripcion":null,"precio":35800,"precios":null,"etiquetas":[]},
+            {"nombre":"Ensalada verde de lechuga, cebolla encurtida, aguacate, semillas de calabaza y aderezo de Dijon","descripcion":null,"precio":27000,"precios":null,"etiquetas":[]},
+            {"nombre":"Coleslaw","descripcion":null,"precio":30200,"precios":null,"etiquetas":[]},
+            {"nombre":"Maíz dulce a la crema","descripcion":null,"precio":38000,"precios":null,"etiquetas":[]},
+            {"nombre":"Fettuccine cremoso","descripcion":null,"precio":39500,"precios":null,"etiquetas":[]}
           ]
         },
         {
           "titulo": "Kids menú",
           "nota": null,
           "items": [
-            { "nombre": "Chicken fingers", "descripcion": "Deditos de pollo apanados acompañados de papas a la francesa.", "precio": 39500, "precios": null, "etiquetas": [] },
-            { "nombre": "Chicken parma fettuccine", "descripcion": "Filete de pollo apanado, gratinado con salsa napolitana y fettuccine cremoso.", "precio": 38000, "precios": null, "etiquetas": [] },
-            { "nombre": "Pide bambino", "descripcion": "Pizzeta a base de napolitana y mozzarella. *Escoge dos toppings. (jamón, tocineta crispy, brócoli, champiñones, pollo, maicitos)", "precio": 39500, "precios": null, "etiquetas": [] },
-            { "nombre": "Mini burgers & fries", "descripcion": "100% Angus, queso cheddar, y salsa de tomate acompañadas de papas a la francesa.", "precio": 38000, "precios": null, "etiquetas": [] }
+            {"nombre":"Chicken fingers","descripcion":"Deditos de pollo apanados acompañados de papas a la francesa.","precio":46400,"precios":null,"etiquetas":[]},
+            {"nombre":"Chicken parma fettuccine","descripcion":"Filete de pollo apanado, gratinado con salsa napolitana y fettuccine cremoso.","precio":42800,"precios":null,"etiquetas":[]},
+            {"nombre":"Pide bambino","descripcion":"Pizzetta a base de napolitana y mozzarella. Escoge dos toppings (jamón, tocineta crispy, brócoli, maíz, pollo, champiñones).","precio":46400,"precios":null,"etiquetas":[]},
+            {"nombre":"Mini burgers y fries","descripcion":"100 % Angus, queso cheddar y salsa de tomate, acompañados de papas a la francesa.","precio":43200,"precios":null,"etiquetas":[]}
           ]
         },
         {
           "titulo": "Postres",
           "nota": null,
           "items": [
-            { "nombre": "Chewy cookie casserole (15 min)", "descripcion": "Recién horneada, rellena de arequipe y helado de vainilla.", "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Milo brownie de caramelo salado y Oreo", "descripcion": null, "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "NY cheesecake", "descripcion": "Mermelada de arándanos y mora silvestre.", "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Flan de caramelo", "descripcion": null, "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Crepe de arequipe flambeado con bourbon", "descripcion": "Con costra de caramelo y helado.", "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Sticky toffee", "descripcion": "Torta húmeda de dátiles, toffee caliente y helado de vainilla.", "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Tres leches", "descripcion": null, "precio": 24600, "precios": null, "etiquetas": [] },
-            { "nombre": "Crumble de manzana (15 min)", "descripcion": "Servido tibio y acompañado de helado de vainilla.", "precio": 24600, "precios": null, "etiquetas": [] }
+            {"nombre":"Chewy cookie casserole","descripcion":"Galleta recién horneada con centro suave, acompañada de helado de vainilla.","precio":30800,"precios":null,"etiquetas":[]},
+            {"nombre":"Milo brownie","descripcion":"Brownie intenso con caramelo salado y trozos de Oreo.","precio":30800,"precios":null,"etiquetas":[]},
+            {"nombre":"Cheesecake de arándanos","descripcion":"Cheesecake clásico con mermelada de arándanos y moras silvestres.","precio":30800,"precios":null,"etiquetas":[]},
+            {"nombre":"Flan de caramelo","descripcion":"Postre tradicional suave con caramelo líquido.","precio":29800,"precios":null,"etiquetas":[]},
+            {"nombre":"Tres leches","descripcion":"Bizcocho esponjoso bañado en mezcla de tres leches.","precio":30800,"precios":null,"etiquetas":[]},
+            {"nombre":"Crumble de manzana","descripcion":"Servido tibio y acompañado con helado de vainilla.","precio":30800,"precios":null,"etiquetas":[]},
+            {"nombre":"Sticky toffee","descripcion":"Torta húmeda de dátiles, toffee caliente y helado de vainilla.","precio":33400,"precios":null,"etiquetas":[]},
+            {"nombre":"Crepe de arequipe flambeado","descripcion":"Relleno de arequipe, flambeado al bourbon, con una fina costra de caramelo y acompañado de helado.","precio":33400,"precios":null,"etiquetas":[]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "titulo": "Bebidas",
+      "secciones": [
+        {
+          "titulo": "Cocteles clásicos",
+          "nota": null,
+          "items": [
+            {"nombre":"Dry martini","descripcion":"Ginebra, vermut rosso y aceituna.","precio":52000,"precios":null,"etiquetas":[]},
+            {"nombre":"Negroni","descripcion":"Ginebra, vermut rosso, Campari y twist de naranja.","precio":52000,"precios":null,"etiquetas":[]},
+            {"nombre":"Margarita","descripcion":"Tequila, Cointreau, sirope simple y zumo de limón.","precio":60000,"precios":null,"etiquetas":[]},
+            {"nombre":"Carajillo","descripcion":"Licor 43 y espresso.","precio":60000,"precios":null,"etiquetas":[]},
+            {"nombre":"Manhattan","descripcion":"Whisky, vermut rosso, aromatizado con angostura y cereza amarena.","precio":52000,"precios":null,"etiquetas":[]},
+            {"nombre":"Moscow mule","descripcion":"Vodka Wyborowa, jarabe de jengibre, zumo de limón y ginger beer.","precio":60000,"precios":null,"etiquetas":[]},
+            {"nombre":"Old fashioned NY","descripcion":"Bourbon Bulleit, jarabe simple, angostura y twist de naranja.","precio":52000,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Sangría",
+          "nota": null,
+          "items": [
+            {"nombre":"Sangría","descripcion":"Clásica preparación con vino tinto o blanco, fermento de frutas, vodka Wyborowa y zumo cítrico.","precio":null,"precios":[{"etiqueta":"Jarra","precio":178000},{"etiqueta":"Copa","precio":52000}],"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Cocteles sin alcohol",
+          "nota": null,
+          "items": [
+            {"nombre":"Moscow mule sin alcohol","descripcion":null,"precio":25000,"precios":null,"etiquetas":[]},
+            {"nombre":"Tropical tonic","descripcion":null,"precio":35000,"precios":null,"etiquetas":[]},
+            {"nombre":"Golden pineapple mule","descripcion":"Infusión artesanal de piña, ginger beer sin alcohol premium. Refrescante, vibrante y ligeramente especiado.","precio":35000,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Cervezas",
+          "nota": null,
+          "items": [
+            {"nombre":"Stella Artois","descripcion":null,"precio":20000,"precios":null,"etiquetas":[]},
+            {"nombre":"Corona","descripcion":null,"precio":20000,"precios":null,"etiquetas":[]},
+            {"nombre":"Club Colombia","descripcion":null,"precio":20000,"precios":null,"etiquetas":[]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vinos",
+      "titulo": "Vinos",
+      "secciones": [
+        {
+          "titulo": "Burbujas de selección",
+          "nota": null,
+          "items": [
+            {"nombre":"Veuve Clicquot Brut","descripcion":"Champagne Francia, pinot noir, chardonnay, pinot meunier.","precio":1296000,"precios":null,"etiquetas":[]},
+            {"nombre":"Codorniu Ars Collecta","descripcion":"Blanc de blancs, D.O. cava chardonnay, xarel-lo, parellada.","precio":529200,"precios":null,"etiquetas":[]},
+            {"nombre":"Codorniu Ars Gran Rosé Brut","descripcion":"Gran reserva, D.O. cava España, pinot noir, xarel-lo.","precio":615600,"precios":null,"etiquetas":[]},
+            {"nombre":"Canella Valdobbiadene Superiore","descripcion":"D.O.C.G. Conegliano-valdobbiadene prosecco superiore Italia, glera.","precio":432000,"precios":null,"etiquetas":[]},
+            {"nombre":"Zonin Picolo","descripcion":"Prosecco Italia, glera.","precio":84500,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Vinos blancos",
+          "nota": null,
+          "items": [
+            {"nombre":"Santiago Ruiz","descripcion":"D.O. Rías Baixas, albariño.","precio":486000,"precios":null,"etiquetas":[]},
+            {"nombre":"Framingham Sauvignon Blanc","descripcion":"Sauvignon blanc.","precio":432000,"precios":null,"etiquetas":[]},
+            {"nombre":"Framingham Riesling","descripcion":"Riesling.","precio":432000,"precios":null,"etiquetas":[]},
+            {"nombre":"La Val Albariño","descripcion":"D.O. Rías Baixas, crianza sobre lías, albariño.","precio":388800,"precios":null,"etiquetas":[]},
+            {"nombre":"Mara Martin","descripcion":"D.O. Monterrei, Galicia España, Godello.","precio":345600,"precios":null,"etiquetas":[]},
+            {"nombre":"Cartagena Sauvignon Blanc","descripcion":"D.O. San Antonio, Chile, Sauvignon blanc.","precio":321500,"precios":null,"etiquetas":[]},
+            {"nombre":"Ruffino Lumina","descripcion":"D.O.C. Delle Venezie Italia, pinot grigio.","precio":378000,"precios":null,"etiquetas":[]},
+            {"nombre":"Lungarotti Grechetto","descripcion":"Umbría Italia, Il Pometo grechetto.","precio":313200,"precios":null,"etiquetas":[]},
+            {"nombre":"Viñas del Vero Gewurztraminer","descripcion":"D.O. Somontano Aragón España.","precio":324000,"precios":null,"etiquetas":[]},
+            {"nombre":"Doña Dominga Chardonnay","descripcion":"Valle de Colchagua, Chile.","precio":259200,"precios":null,"etiquetas":[]},
+            {"nombre":"Zorzal Gran Terroir Chardonnay","descripcion":"D.O. Gualtallary, 12 meses de crianza en barrica francesa.","precio":399800,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Vinos rosados",
+          "nota": null,
+          "items": [
+            {"nombre":"Barton & Gustier Tourmaline","descripcion":"Côtes de Provence, Francia, grenache.","precio":390500,"precios":null,"etiquetas":[]},
+            {"nombre":"Muga Rosé","descripcion":"D.O.Ca. Rioja España, garnacha.","precio":368000,"precios":null,"etiquetas":[]},
+            {"nombre":"Castell Firmian Rosé","descripcion":"Fildi rosé, pinot grigio.","precio":335400,"precios":null,"etiquetas":[]}
+          ]
+        },
+        {
+          "titulo": "Vinos tintos",
+          "nota": null,
+          "items": [
+            {"nombre":"Protos 27","descripcion":"D.O. Ribera del Duero, tinta del país.","precio":644400,"precios":null,"etiquetas":[]},
+            {"nombre":"Petit Vega 8 meses","descripcion":"D.O. Ribera del Duero.","precio":313200,"precios":null,"etiquetas":[]},
+            {"nombre":"Cepa 21","descripcion":"D.O. Ribera del Duero.","precio":421400,"precios":null,"etiquetas":[]},
+            {"nombre":"Marqués de Riscal Reserva","descripcion":"D.O.Ca. Rioja España.","precio":453600,"precios":null,"etiquetas":[]},
+            {"nombre":"Ultreia Saint Jacques Raul Perez","descripcion":"D.O. Bierzo, Mencía.","precio":367500,"precios":null,"etiquetas":[]},
+            {"nombre":"Châteauneuf du Pape","descripcion":"Grenache, syrah, cinsault, mourvèdre.","precio":595000,"precios":null,"etiquetas":[]},
+            {"nombre":"Chateau Magnol Cru Bourgeois","descripcion":"Appellation Haut-Médoc Contrôlée.","precio":648000,"precios":null,"etiquetas":[]},
+            {"nombre":"Ruffino Reserva Ducale Chianti Classico","descripcion":"D.O.C.G. Chianti Classico, Sangiovese, Merlot, Cabernet S.","precio":388800,"precios":null,"etiquetas":[]},
+            {"nombre":"Montetondo Amarone","descripcion":"Veneto D.O.C.G. Amarone della Valpolicella.","precio":648000,"precios":null,"etiquetas":[]},
+            {"nombre":"Memoro Piccini","descripcion":"Primitivo (Puglia) / Montepulciano / Nero d'Avola y Merlot (Veneto)","precio":345600,"precios":null,"etiquetas":[]},
+            {"nombre":"Proyecto Las Compuertas Malbec 5 Suelos","descripcion":"Luján de Cuyo, Argentina, Malbec de parcelas.","precio":412400,"precios":null,"etiquetas":[]},
+            {"nombre":"Angélica Zapata","descripcion":"Mendoza Argentina, Malbec.","precio":594000,"precios":null,"etiquetas":[]},
+            {"nombre":"El Enemigo Mirador","descripcion":"San Martín, Mendoza Argentina, bonarda, 12 meses en fudre.","precio":389500,"precios":null,"etiquetas":[]},
+            {"nombre":"Durigutti Cabernet Franc","descripcion":"La Consulta, Valle de Uco.","precio":310000,"precios":null,"etiquetas":[]},
+            {"nombre":"Pedriel Centenario Blend","descripcion":"D.O. Luján de Cuyo, Mendoza.","precio":492000,"precios":null,"etiquetas":[]},
+            {"nombre":"Perez Cruz Edición Limitada","descripcion":"D.O. Maipo, Carmenere.","precio":378000,"precios":null,"etiquetas":[]},
+            {"nombre":"Perez Cruz Piedra Seca","descripcion":"D.O. Maipo, Cabernet Sauvignon.","precio":378000,"precios":null,"etiquetas":[]},
+            {"nombre":"Tiple C","descripcion":"D.O. Maipo, Cabernet Franc, Cabernet sauvignon, Carmenere.","precio":756000,"precios":null,"etiquetas":[]},
+            {"nombre":"Vino de la casa","descripcion":null,"precio":260000,"precios":null,"etiquetas":[]}
           ]
         }
       ]
@@ -156,9 +270,10 @@
     "ADVERTENCIA PROPINA: Se informa a los consumidores que este establecimiento de comercio sugiere a sus consumidores una propina correspondiente al 10% del valor de la cuenta, el cual podrá ser aceptado, rechazado o modificado por usted, de acuerdo con su valoración del servicio prestado. Al momento de solicitar la cuenta, indíquele a la persona que lo atiende si quiere que dicho valor sea o no incluido en la factura o indíquele el valor que quiere dar como propina. En este establecimiento de comercio los dineros recogidos por concepto de propina se destinan el 100% entre los trabajadores del área de servicios de Alimentos y Bebidas, el cual administra el Comité de Propinas, conformado por los mismos trabajadores. En caso de que tenga algún inconveniente con el cobro de la propina, comuníquese con la Línea exclusiva dispuesta en Bogotá para atender las inquietudes sobre el tema: 651 3240 o a la Línea de Atención al Ciudadano de la Superintendencia de Industria y Comercio: 592 0400"
   ],
   "dudas": [
-    "franja 3 (Grill & smoked specials) · Langosta a la parrilla 900 gr: no lleva cifra, el menú imprime 'Precio del mercado' (MP); se dejó precio null.",
-    "franja 2 (Hamburguesas) · los precios de la primera columna no llevan rótulo impreso; solo el segundo dice 'CON PAPAS'. Se rotularon 'Sin papas' / 'Con papas'. La diferencia no es constante (Cheeseburger +6.000, Blue y Mojo +10.000, Veggie +4.000) y no coincide con la 'Adición de papas x $12.000' de la nota: cifras transcritas tal cual, conviene confirmarlas con el restaurante.",
-    "franja 5 (Kids menú) · el segundo $38.000 está impreso entre Pide bambino y Mini burgers & fries, un poco más arriba del nombre; se asignó a Mini burgers & fries por la alineación del resto de la columna.",
-    "Toda la carta es de comida: el PDF no trae sección de bebidas, por eso va en una sola carta 'Carta'."
+    "Langostinos: la carta trae dos veces la versión a la parrilla/brasa ($89.800 y $96.800), y la de $96.800 usa el texto del antiguo fettuccine de langostinos.",
+    "Costilla de res Angus: la carta repite el texto de la picanha; se conservó el anterior.",
+    "Cheeseburger $45.792 y Blue cheeseburger $48.384 sin redondear.",
+    "Dry martini: la carta dice vermut rosso.",
+    "Cortes y hamburguesas: la carta ya no indica gramos."
   ]
 }

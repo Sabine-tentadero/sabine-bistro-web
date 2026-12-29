@@ -19,50 +19,50 @@ export interface PlatoCarnes {
 
 export const CORTES: PlatoCarnes[] = [
   {
-    item: plato("Rib eye 400 g"),
-    nombre: { es: "Rib eye · 400 g", en: "Rib eye · 400 g (14 oz)" },
+    item: plato("Rib eye"),
+    nombre: { es: "Rib eye", en: "Rib eye" },
     desc: {
-      es: "Angus certificado, a la parrilla o al sartén con mantequilla avellanada, ajo rostizado y tomillo.",
-      en: "Certified Angus, grilled or pan-seared with brown butter, roasted garlic and thyme.",
+      es: "Corte marmoleado y muy jugoso, a la parrilla y terminado con mantequilla de hierbas.",
+      en: "Juicy, well-marbled cut, grilled and finished with herb butter.",
     },
   },
   {
-    item: plato("NY steak 350 gr"),
-    nombre: { es: "NY steak · 350 g", en: "NY strip · 350 g (12 oz)" },
+    item: plato("NY steak"),
+    nombre: { es: "NY steak", en: "NY strip" },
     desc: {
-      es: "Angus certificado, a la parrilla o al sartén. Con ensalada verde o habichuelas en mantequilla.",
-      en: "Certified Angus, grilled or pan-seared. With green salad or buttered green beans.",
+      es: "New York strip Angus, de sabor intenso, a la parrilla o al sartén con mantequilla aromatizada.",
+      en: "Angus New York strip, rich in flavor, grilled or pan-seared with flavored butter.",
     },
   },
   {
-    item: plato("Picanha 300 gr"),
-    nombre: { es: "Picanha · 300 g", en: "Picanha · 300 g (10.5 oz)" },
+    item: plato("Picanha"),
+    nombre: { es: "Picanha", en: "Picanha" },
     desc: {
-      es: "Angus certificado, terminada al sartén con mantequilla avellanada, ajo rostizado y tomillo.",
-      en: "Certified Angus, pan-seared and finished with brown butter, roasted garlic and thyme.",
+      es: "Corte Angus jugoso con su capa de grasa, terminado con mantequilla. Con acompañamiento a elección.",
+      en: "Juicy Angus cut with its fat cap, finished with butter. Served with your choice of side.",
     },
   },
   {
-    item: plato("Steak frites 300 gr"),
-    nombre: { es: "Steak frites · 300 g", en: "Steak frites · 300 g (10.5 oz)" },
+    item: plato("Steak frites"),
+    nombre: { es: "Steak frites", en: "Steak frites" },
     desc: {
-      es: "Colita de cuadril Angus con papas a la francesa y alioli de rábano picante.",
-      en: "Certified Angus tri-tip with French fries and horseradish aioli.",
+      es: "Corte de res Angus a la parrilla con papas a la francesa y salsa de la casa.",
+      en: "Grilled Angus beef with French fries and house sauce.",
     },
   },
   {
-    item: plato("Lomo 300 gr"),
-    nombre: { es: "Lomo · 300 g", en: "Tenderloin · 300 g (10.5 oz)" },
+    item: plato("Lomo"),
+    nombre: { es: "Lomo", en: "Tenderloin" },
     desc: {
-      es: "Angus certificado, terminado al sartén. Con ensalada verde o habichuelas en mantequilla.",
-      en: "Certified Angus, pan-seared. With green salad or buttered green beans.",
+      es: "Corte Angus tierno y magro, sellado al punto y terminado con mantequilla.",
+      en: "Tender, lean Angus cut, seared and finished with butter.",
     },
   },
 ];
 
 export const AHUMADOS: PlatoCarnes[] = [
   {
-    item: plato("Costilla de res Angus americana 600 gr"),
+    item: plato("Costilla de res Angus (600 g)"),
     nombre: { es: "Costilla de res Angus · 600 g", en: "Angus beef ribs · 600 g (21 oz)" },
     desc: { es: "8 horas de ahumado con leña y glaseado NY mumbo.", en: "Smoked over firewood for 8 hours, with a NY mumbo glaze." },
   },
@@ -75,12 +75,12 @@ export const AHUMADOS: PlatoCarnes[] = [
     },
   },
   {
-    item: plato("Costilla baby back 500 gr"),
+    item: plato("Costilla baby back (500 g)"),
     nombre: { es: "Costillas baby back · 500 g", en: "Baby back ribs · 500 g (17.5 oz)" },
     desc: { es: "5 horas de ahumado, BBQ de la casa y coleslaw.", en: "Smoked for 5 hours, with house BBQ and coleslaw." },
   },
   {
-    item: plato("Costilla St. Luis"),
+    item: plato("Costilla St. Louis"),
     nombre: { es: "Costillas St. Louis", en: "St. Louis ribs" },
     desc: { es: "5 horas de ahumado, BBQ de la casa y coleslaw.", en: "Smoked for 5 hours, with house BBQ and coleslaw." },
   },

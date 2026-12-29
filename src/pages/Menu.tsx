@@ -19,7 +19,7 @@ const TEXTOS = {
   es: {
     title: "Carta completa de Sabine Bistro & Lounge con precios | Restaurante en Cartagena",
     description:
-      "Carta de Sabine Bistro & Lounge con precios: entradas, cortes importados, ahumados, pizzas al horno de leña, postres y coctelería de autor. La Serrezuela, Centro Histórico de Cartagena.",
+      "Carta de Sabine Bistro & Lounge con precios: entradas, cortes importados, ahumados, mariscos, pizzas al horno de leña, postres, cocteles y vinos. La Serrezuela, Centro Histórico de Cartagena.",
     kicker: "Menú Sabine",
     h1: "Carta",
     h1em: "completa",
@@ -32,7 +32,7 @@ const TEXTOS = {
   en: {
     title: "Sabine Bistro & Lounge full menu with prices | Restaurant in Cartagena",
     description:
-      "Sabine Bistro & Lounge menu with prices: starters, imported steaks, smoked dishes, wood-fired pizzas, desserts and signature cocktails. La Serrezuela, Cartagena's Old Town.",
+      "Sabine Bistro & Lounge menu with prices: starters, imported steaks, smoked dishes, seafood, wood-fired pizzas, desserts, cocktails and wines. La Serrezuela, Cartagena's Old Town.",
     kicker: "Sabine menu",
     h1: "Full",
     h1em: "menu",

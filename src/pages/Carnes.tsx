@@ -35,7 +35,7 @@ const TEXTOS = {
     reservar: "Reservar mesa",
     verCortes: "Ver cortes y precios",
     cortesT: "Cortes Angus a la parrilla y al sartén",
-    cortesD: "Elige tu salsa: chimichurri, pimienta, bernesa o vino y balsámico.",
+    cortesD: "Elige tu salsa: chimichurri, pimienta, bearnesa o vino y balsámico.",
     ahumadosT: "Costillas y brisket ahumados con leña",
     ahumadosD: "Pasan entre 5 y 10 horas en el ahumador antes de llegar a tu mesa.",
     menu: "Ver el menú completo",
@@ -49,7 +49,7 @@ const TEXTOS = {
     altCostillas: "Costillas ahumadas con BBQ de la casa en Sabine",
     altChef: "Chef de Sabine terminando un plato de costillas ahumadas",
     faq: [
-      ["¿Cuánto cuesta comer carne en Sabine?", `Los cortes van de ${cMin} a ${cMax} y los ahumados de ${aMin} a ${aMax}. Los cortes vienen con ensalada verde, habichuelas o papas. La propina es voluntaria.`],
+      ["¿Cuánto cuesta comer carne en Sabine?", `Los cortes van de ${cMin} a ${cMax} y los ahumados de ${aMin} a ${aMax}. La picanha viene con acompañamiento a elección y el steak frites, con papas a la francesa. La propina es voluntaria.`],
       ["¿Dónde queda?", "En el Centro Comercial La Serrezuela, pisos 2 y 3, Carrera 11 #39-21, en el Centro Histórico de Cartagena."],
       ["¿Qué horario tienen?", "Todos los días de 12:00 m. a 11:00 p. m."],
       ["¿Hay que reservar?", "Te lo recomendamos, sobre todo de jueves a sábado. Reservas en línea en segundos."],
@@ -82,7 +82,7 @@ const TEXTOS = {
     altCostillas: "Smoked ribs with house BBQ sauce at Sabine",
     altChef: "Sabine chef finishing a plate of smoked ribs",
     faq: [
-      ["How much does a steak cost at Sabine?", `Steaks run from COP ${cMin} to ${cMax}, and smoked dishes from COP ${aMin} to ${aMax}. Steaks come with green salad, green beans or fries. Tipping is optional.`],
+      ["How much does a steak cost at Sabine?", `Steaks run from COP ${cMin} to ${cMax}, and smoked dishes from COP ${aMin} to ${aMax}. The picanha comes with your choice of side, and the steak frites with French fries. Tipping is optional.`],
       ["Where are you?", "At La Serrezuela, floors 2 and 3, Carrera 11 #39-21, inside Cartagena's walled city."],
       ["What are your hours?", "Every day from 12:00 p.m. to 11:00 p.m."],
       ["Do I need a reservation?", "We recommend one, especially Thursday to Saturday. You can book online in seconds."],

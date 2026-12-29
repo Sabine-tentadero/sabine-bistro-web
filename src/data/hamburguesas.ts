@@ -8,36 +8,36 @@ export const RUTA_HAMBURGUESAS = { es: "/hamburguesas", en: "/en/burgers" };
 
 const HAMBURGUESAS: PlatoCategoria[] = [
   {
-    item: platoCarta("Cheeseburger 190 gr"),
-    nombre: { es: "Cheeseburger · 190 g", en: "Cheeseburger · 190 g (7 oz)" },
-    desc: { es: "100 % Angus, queso cheddar, tocineta crocante y pepinillos.", en: "100% Angus, cheddar, crispy bacon and pickles." },
+    item: platoCarta("Cheeseburger"),
+    nombre: { es: "Cheeseburger", en: "Cheeseburger" },
+    desc: { es: "Carne Angus, queso cheddar, tocineta crocante y pepinillos.", en: "Angus beef, cheddar, crispy bacon and pickles." },
   },
   {
-    item: platoCarta("Blue-cheeseburger 190 gr"),
-    nombre: { es: "Blue cheeseburger · 190 g", en: "Blue cheeseburger · 190 g (7 oz)" },
-    desc: { es: "100 % Angus, salsa de queso azul, alioli de pesto, cebolla crocante y lechuga.", en: "100% Angus, blue cheese sauce, pesto aioli, crispy onion and lettuce." },
+    item: platoCarta("Blue cheeseburger"),
+    nombre: { es: "Blue cheeseburger", en: "Blue cheeseburger" },
+    desc: { es: "Carne Angus con queso azul, pesto y alioli.", en: "Angus beef with blue cheese, pesto and aioli." },
   },
   {
-    item: platoCarta("Mojo burger 190 gr"),
-    nombre: { es: "Mojo burger · 190 g", en: "Mojo burger · 190 g (7 oz)" },
+    item: platoCarta("Mojo burger"),
+    nombre: { es: "Mojo burger", en: "Mojo burger" },
     desc: {
-      es: "100 % Angus, aguacate, queso manchego, cebolla a la parrilla, mojo cubano y alioli de tequila y limón.",
-      en: "100% Angus, avocado, Manchego, grilled onion, Cuban mojo and tequila-lime aioli.",
+      es: "Carne Angus con aguacate, queso y salsa mojo estilo cubano.",
+      en: "Angus beef with avocado, cheese and Cuban-style mojo sauce.",
     },
   },
   {
     item: platoCarta("Veggie burger"),
     nombre: { es: "Veggie burger", en: "Veggie burger" },
     desc: {
-      es: "De garbanzo y setas, con cebolla encurtida, queso feta, pesto cremoso, tomate y rúgula.",
-      en: "Chickpea and mushroom patty with pickled onion, feta, creamy pesto, tomato and arugula.",
+      es: "Hamburguesa vegetal de garbanzo y setas, con pesto y queso feta.",
+      en: "Chickpea and mushroom patty with pesto and feta.",
     },
   },
 ];
 
 const SANDWICHES: PlatoCategoria[] = [
   {
-    item: platoCarta("Sandwich de picanha"),
+    item: platoCarta("Sándwich de picanha"),
     nombre: { es: "Sándwich de picanha", en: "Picanha sandwich" },
     desc: {
       es: "Picanha Angus en focaccia, con mozzarella, gouda ahumado, cebolla braseada, alioli de ajo rostizado y chimichurri.",
@@ -45,7 +45,7 @@ const SANDWICHES: PlatoCategoria[] = [
     },
   },
   {
-    item: platoCarta("Sandwich de costilla"),
+    item: platoCarta("Sándwich de costilla"),
     nombre: { es: "Sándwich de costilla ahumada", en: "Smoked rib sandwich" },
     desc: {
       es: "Costilla St. Louis ahumada y deshuesada en baguette, con BBQ, repollo braseado y alioli de chimichurri.",
@@ -61,7 +61,7 @@ const SANDWICHES: PlatoCategoria[] = [
     },
   },
   {
-    item: platoCarta("Sandwich de pollo apanado"),
+    item: platoCarta("Sándwich de pollo apanado"),
     nombre: { es: "Sándwich de pollo apanado", en: "Crispy chicken sandwich" },
     desc: {
       es: "Pollo crocante en buttermilk, alioli de sriracha y limón, puerro crocante, pesto cremoso y rúgula.",
@@ -95,14 +95,14 @@ export const HAMBURGUESAS_PAGINA: PaginaCategoriaConfig = {
       description: `Hamburguesas 100 % Angus en el Centro Histórico de Cartagena: cheeseburger, blue cheese, mojo y veggie burger, más sándwiches de picanha y costilla ahumada. Desde ${min}. Reserva en línea.`,
       kicker: "La Serrezuela · Centro Histórico",
       h1: "Hamburguesas en Cartagena",
-      lead: "Carne 100 % Angus de 190 g, solas o con papas, y sándwiches de picanha y costilla ahumada. Abierto todos los días desde el mediodía.",
+      lead: "Carne Angus, solas o con papas, y sándwiches de picanha y costilla ahumada. Abierto todos los días desde el mediodía.",
       destacado: `Hamburguesas desde ${min}`,
       verPlatos: "Ver hamburguesas y precios",
       resenasT: "Lo que dicen de nuestras hamburguesas",
       faq: [
         ["¿Cuánto cuesta una hamburguesa en Sabine?", `Entre ${sMin} y ${sMax} sola, y entre ${cMin} y ${cMax} con papas. La propina es voluntaria.`],
-        ["¿De qué son las hamburguesas?", "Las de res son 100 % Angus, de 190 g. La veggie burger es de garbanzo y setas."],
-        ["¿Hay opción vegetariana?", "Sí: la veggie burger, con queso feta, pesto cremoso, tomate y rúgula."],
+        ["¿De qué son las hamburguesas?", "Las de res son de carne Angus. La veggie burger es de garbanzo y setas."],
+        ["¿Hay opción vegetariana?", "Sí: la veggie burger, con pesto y queso feta."],
         ["¿Dónde queda?", "En el Centro Comercial La Serrezuela, pisos 2 y 3, Carrera 11 #39-21, en el Centro Histórico de Cartagena."],
         ["¿Qué horario tienen?", "Todos los días de 12:00 m. a 11:00 p. m."],
         ["¿Hay que reservar?", "Te lo recomendamos, sobre todo de jueves a sábado. Reservas en línea en segundos."],
@@ -113,14 +113,14 @@ export const HAMBURGUESAS_PAGINA: PaginaCategoriaConfig = {
       description: `100% Angus burgers in Cartagena's walled city: cheeseburger, blue cheese, mojo and veggie burger, plus picanha and smoked rib sandwiches. From COP ${min}. Book online.`,
       kicker: "La Serrezuela · Walled City",
       h1: "Burgers in Cartagena's Old Town",
-      lead: "190 g (7 oz) 100% Angus patties, with or without fries, plus picanha and smoked rib sandwiches. Open every day from noon.",
+      lead: "Angus beef patties, with or without fries, plus picanha and smoked rib sandwiches. Open every day from noon.",
       destacado: `Burgers from COP ${min}`,
       verPlatos: "See burgers and prices",
       resenasT: "What guests say about our burgers",
       faq: [
         ["How much is a burger at Sabine?", `From COP ${sMin} to ${sMax} on its own, and from COP ${cMin} to ${cMax} with fries. Tipping is optional.`],
-        ["What are the burgers made of?", "Beef burgers are 100% Angus, 190 g (7 oz). The veggie burger is made with chickpeas and mushrooms."],
-        ["Do you have a vegetarian option?", "Yes: the veggie burger, with feta, creamy pesto, tomato and arugula."],
+        ["What are the burgers made of?", "Beef burgers are made with Angus beef. The veggie burger is made with chickpeas and mushrooms."],
+        ["Do you have a vegetarian option?", "Yes: the veggie burger, with pesto and feta."],
         ["Where are you?", "At La Serrezuela, floors 2 and 3, Carrera 11 #39-21, inside Cartagena's walled city."],
         ["What are your hours?", "Every day from 12:00 p.m. to 11:00 p.m."],
         ["Do I need a reservation?", "We recommend one, especially Thursday to Saturday. You can book online in seconds."],
